@@ -21,6 +21,9 @@ settings:
       value: ready
       label: Ready
     -
+      value: queued
+      label: Queued
+    -
       value: sent
       label: Sent
     -

@@ -251,6 +251,10 @@ class LeadManager {
       if ($this->hasIntro($lead)) {
         continue;
       }
+      if ($this->primaryIsSuppressed($lead)) {
+        $this->markSuppressed($lead, 'auto-queue found its address on the suppression list');
+        continue;
+      }
       $errors = $this->validateForQueue($lead);
       if ($errors) {
         // Logged once per cron run while the lead stays ready; fix or change
@@ -275,16 +279,55 @@ class LeadManager {
       return;
     }
     $lead->set('field_lead_status', 'ready');
-    if ($lead->hasField('field_lead_notes')) {
-      $line = date('Y-m-d H:i', $this->time->getCurrentTime()) . ' intro not sent: ' . $why;
-      $notes = trim((string) $lead->get('field_lead_notes')->value);
-      $format = $lead->get('field_lead_notes')->format ?: 'plain_text';
-      $lead->set('field_lead_notes', [
-        'value' => $notes === '' ? $line : $notes . "\n" . $line,
-        'format' => $format,
-      ]);
-    }
+    $this->addNote($lead, 'intro not sent: ' . $why);
     $lead->save();
+  }
+
+  /**
+   * Statuses a suppressed lead is moved to "unsubscribed" from.
+   *
+   * Later statuses (sent, replied, won, lost, bounced) are left alone.
+   */
+  public const SUPPRESSIBLE_STATUSES = ['new', 'researched', 'ready', 'queued'];
+
+  /**
+   * Whether the lead's primary contact address is suppressed.
+   */
+  public function primaryIsSuppressed(NodeInterface $lead): bool {
+    $contact = $this->getPrimaryContact($lead);
+    return $contact && $this->suppression->isSuppressed((string) $contact->get('field_contact_email')->value);
+  }
+
+  /**
+   * Sets a lead whose address is suppressed to "unsubscribed", with a note.
+   *
+   * @return bool
+   *   TRUE if the status changed.
+   */
+  public function markSuppressed(NodeInterface $lead, string $why): bool {
+    if (!in_array($lead->get('field_lead_status')->value, self::SUPPRESSIBLE_STATUSES, TRUE)) {
+      return FALSE;
+    }
+    $lead->set('field_lead_status', 'unsubscribed');
+    $this->addNote($lead, 'set to unsubscribed: ' . $why);
+    $lead->save();
+    $this->logger->notice('Lead @nid (@title) set to unsubscribed: @why.', ['@nid' => $lead->id(), '@title' => $lead->label(), '@why' => $why]);
+    return TRUE;
+  }
+
+  /**
+   * Appends a dated line to the lead's notes (does not save).
+   */
+  public function addNote(NodeInterface $lead, string $text): void {
+    if (!$lead->hasField('field_lead_notes')) {
+      return;
+    }
+    $line = date('Y-m-d H:i', $this->time->getCurrentTime()) . ' ' . $text;
+    $notes = trim((string) $lead->get('field_lead_notes')->value);
+    $lead->set('field_lead_notes', [
+      'value' => $notes === '' ? $line : $notes . "\n" . $line,
+      'format' => $lead->get('field_lead_notes')->format ?: 'plain_text',
+    ]);
   }
 
   /**

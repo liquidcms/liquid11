@@ -162,6 +162,89 @@ final class LiquidLeadsCommands extends DrushCommands {
   }
 
   /**
+   * Show intro emails (queued first) and whether cron would send now.
+   */
+  #[CLI\Command(name: 'liquid-leads:queue', aliases: ['llq'])]
+  #[CLI\Option(name: 'all', description: 'Also list sent and failed emails (latest 50).')]
+  #[CLI\Usage(name: 'drush liquid-leads:queue', description: 'Queued emails and send status.')]
+  #[CLI\Usage(name: 'drush llq --all', description: 'Recent queued, sent and failed emails.')]
+  public function queue(array $options = ['all' => FALSE]): void {
+    $storage = $this->entityTypeManager->getStorage('message');
+    $query = $storage->getQuery()->accessCheck(FALSE)->exists('field_lead');
+    if (!$options['all']) {
+      $query->condition('field_delivery_state', 'queued')->sort('created')->sort('mid');
+    }
+    else {
+      $query->sort('created', 'DESC')->sort('mid', 'DESC')->range(0, 50);
+    }
+    $rows = [];
+    foreach ($storage->loadMultiple($query->execute()) as $m) {
+      $lead = $m->get('field_lead')->entity;
+      $rows[] = [
+        $m->id(),
+        date('Y-m-d H:i', (int) $m->getCreatedTime()),
+        $m->get('field_delivery_state')->value,
+        $m->get('field_recipient_email')->value,
+        $lead ? $lead->id() . ' ' . $lead->label() : '(deleted)',
+        $lead ? $lead->get('field_lead_status')->value : '',
+        $m->get('field_sent_time')->value ? $m->get('field_sent_time')->value . ' UTC' : '',
+      ];
+    }
+    if ($rows) {
+      $this->io()->table(['mid', 'created', 'state', 'to', 'lead', 'lead status', 'sent'], $rows);
+    }
+    else {
+      $this->io()->writeln($options['all'] ? 'No intro emails yet.' : 'Nothing queued.');
+    }
+
+    /** @var \Drupal\liquid_leads\Sender $sender */
+    $sender = \Drupal::service('liquid_leads.sender');
+    $config = \Drupal::config('liquid_leads.settings');
+    $this->io()->writeln(sprintf(
+      'Send window open now: %s | sent today: %d of %d | per cron run: %d | SMTP: %s | mailing address: %s | base URL: %s',
+      $sender->inWindow() ? 'yes' : 'no',
+      $sender->sentToday(),
+      (int) $config->get('daily_cap'),
+      (int) $config->get('per_run'),
+      \Drupal\liquid_leads\Plugin\Mail\LeadsHtmlMailer::dsn() ? 'configured' : 'NOT SET',
+      $this->leadManager->mailingAddressLine() !== '' ? 'set' : 'NOT SET',
+      $this->leadManager->baseUrl(),
+    ));
+  }
+
+  /**
+   * Cancel queued intro emails: deletes them and puts their leads back to ready.
+   */
+  #[CLI\Command(name: 'liquid-leads:clear-queue', aliases: ['llq-clear'])]
+  #[CLI\Option(name: 'lead', description: 'Only this lead node id.')]
+  #[CLI\Usage(name: 'drush llq-clear', description: 'Cancel every queued intro.')]
+  #[CLI\Usage(name: 'drush llq-clear --lead=213', description: 'Cancel the queued intro for lead 213.')]
+  public function clearQueue(array $options = ['lead' => NULL]): void {
+    $storage = $this->entityTypeManager->getStorage('message');
+    $query = $storage->getQuery()->accessCheck(FALSE)->condition('field_delivery_state', 'queued');
+    if ($options['lead']) {
+      $query->condition('field_lead', (int) $options['lead']);
+    }
+    $messages = $storage->loadMultiple($query->execute());
+    if (!$messages) {
+      $this->io()->writeln('Nothing queued.');
+      return;
+    }
+    $labels = [];
+    foreach ($messages as $m) {
+      $lead = $m->get('field_lead')->entity;
+      $labels[] = $m->get('field_recipient_email')->value . ($lead ? ' (' . $lead->label() . ')' : '');
+    }
+    $this->io()->listing($labels);
+    if (!$this->io()->confirm(sprintf('Cancel these %d queued intro(s)? Their leads go back to ready.', count($messages)), FALSE)) {
+      return;
+    }
+    // liquid_leads_entity_delete() puts each lead back to ready with a note.
+    $storage->delete($messages);
+    $this->logger()->success(sprintf('Cancelled %d queued intro(s).', count($messages)));
+  }
+
+  /**
    * Host without scheme, "www." or trailing slash, lower-cased.
    */
   protected function normalizeSite(string $url): string {

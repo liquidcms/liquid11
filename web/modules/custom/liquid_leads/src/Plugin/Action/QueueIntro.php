@@ -57,6 +57,10 @@ class QueueIntro extends ActionBase implements ContainerFactoryPluginInterface {
         continue;
       }
       $errors = $this->leadManager->validateForQueue($entity);
+      if ($errors && $this->leadManager->primaryIsSuppressed($entity)
+        && $this->leadManager->markSuppressed($entity, 'queue refused, address is on the suppression list')) {
+        $errors[] = (string) $this->t('lead set to unsubscribed');
+      }
       if ($errors) {
         $refused[] = $entity->label() . ': ' . implode('; ', $errors);
         continue;

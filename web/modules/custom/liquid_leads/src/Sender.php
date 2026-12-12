@@ -151,7 +151,9 @@ class Sender {
       $problem = 'no recipient address';
     }
     elseif ($this->suppression->isSuppressed($email)) {
-      $problem = "$email is suppressed";
+      // An opt-out wins: the lead is unsubscribed, not put back to ready.
+      $this->fail($message, "$email is suppressed", 'unsubscribed');
+      return NULL;
     }
     elseif (!in_array($lead->get('field_lead_status')->value, LeadManager::SENDABLE_STATUSES, TRUE)) {
       $problem = 'lead status is now "' . $lead->get('field_lead_status')->value . '"';
@@ -217,14 +219,19 @@ class Sender {
   /**
    * Marks a Message failed and logs why.
    */
-  protected function fail(MessageInterface $message, string $why): void {
+  protected function fail(MessageInterface $message, string $why, ?string $lead_status = NULL): void {
     $message->set('field_delivery_state', 'failed');
     $message->save();
     $this->logger->warning('Intro @mid not sent: @why.', ['@mid' => $message->id(), '@why' => $why]);
     $lead = $message->get('field_lead')->entity;
-    if ($lead instanceof NodeInterface) {
-      $this->leadManager->requeueable($lead, $why);
+    if (!$lead instanceof NodeInterface) {
+      return;
     }
+    if ($lead_status === 'unsubscribed') {
+      $this->leadManager->markSuppressed($lead, 'intro not sent: ' . $why);
+      return;
+    }
+    $this->leadManager->requeueable($lead, $why);
   }
 
   /**
