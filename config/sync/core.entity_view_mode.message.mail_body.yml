@@ -1,0 +1,13 @@
+uuid: 344bb527-c838-43a9-b2e8-1c06524f2b4e
+langcode: en
+status: true
+dependencies:
+  module:
+    - message
+_core:
+  default_config_hash: uhACH_XKkZHCWXc_DdovxtfxI2sUKIFxn6Hnl7ZmQeU
+id: message.mail_body
+label: 'Notify - Email body'
+description: null
+targetEntityType: message
+cache: true

@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.message.field_mail_message_id
+    - message.template.lead_intro_d7
+id: message.lead_intro_d7.field_mail_message_id
+field_name: field_mail_message_id
+entity_type: message
+bundle: lead_intro_d7
+label: 'Mail message ID'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

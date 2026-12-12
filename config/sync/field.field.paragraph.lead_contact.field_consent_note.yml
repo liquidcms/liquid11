@@ -1,0 +1,19 @@
+uuid: 13228ad8-9dea-4921-b698-42223d7f4f49
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_consent_note
+    - paragraphs.paragraphs_type.lead_contact
+id: paragraph.lead_contact.field_consent_note
+field_name: field_consent_note
+entity_type: paragraph
+bundle: lead_contact
+label: 'Consent evidence note'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

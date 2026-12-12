@@ -1,0 +1,39 @@
+uuid: fc7d6270-bfdf-419c-a185-6f3f25befec5
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_lead_source
+field_name: field_lead_source
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: publicwww
+      label: PublicWWW
+    -
+      value: scanner
+      label: 'Own scanner'
+    -
+      value: apollo
+      label: Apollo
+    -
+      value: leadocean
+      label: LeadOcean
+    -
+      value: referral
+      label: Referral
+    -
+      value: manual
+      label: Manual
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

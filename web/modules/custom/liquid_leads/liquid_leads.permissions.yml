@@ -1,0 +1,4 @@
+administer liquid leads:
+  title: 'Administer leads and outreach'
+  description: 'View the Leads list, queue intro emails, mark leads unsubscribed and change outreach settings.'
+  restrict access: true

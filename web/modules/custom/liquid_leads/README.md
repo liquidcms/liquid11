@@ -1,0 +1,96 @@
+# Liquid Leads
+
+Outreach for Drupal 7 → 11 migration leads. Each lead is a `clients` node with
+a **Lead status**. You can queue one intro email per organization. Cron sends
+it as HTML with a plain-text alternative, inside a send window and under a daily cap.
+
+## Pieces
+
+| What | Where |
+|---|---|
+| Settings | `/admin/config/system/liquid-leads` (permission: *Administer leads and outreach*) |
+| Leads list + bulk actions | `/admin/content/leads` (view `leads`, actions *Queue intro email*, *Mark lead unsubscribed*) |
+| Unsubscribe | `/unsubscribe/{nid}/{token}`: GET shows a button, POST unsubscribes; RFC 8058 one-click POST supported |
+| Suppression list | table `liquid_leads_suppression`, never purged; service `liquid_leads.suppression` → `isSuppressed($email)` |
+| CSV import | `drush liquid-leads:import file.csv [--dry-run]`; sample in `sample/leads-sample.csv` |
+| Tokens | `[contact:first-name]`, `[contact:name]`, `[message:unsubscribe-url]`, `[liquid_leads:mailing-address]` |
+
+## Rules for queueing (action *Queue intro email*)
+
+A lead is queued only if all of these hold:
+
+- Its status is **ready**. *Researched* is not enough, because *ready* is your sign-off.
+- It has a website (the template uses it).
+- It has exactly one primary contact, and that contact has an email.
+- For `CA-*` regions, the primary contact has a consent basis.
+- The address is not suppressed.
+- No intro has been sent or queued for it yet.
+- A template exists: `lead_intro_{campaign}` if a campaign is set, else `lead_intro_d{version}`.
+- The mailing address setting is filled in.
+
+New `lead_intro_*` message templates need the same five fields as
+`lead_intro_d7` (field_lead, field_recipient_email, field_delivery_state,
+field_sent_time, field_mail_message_id). Partial 0 is the subject and partial 1 is the HTML body.
+
+### Auto-queue (off by default)
+
+With **Queue ready leads automatically** on, each cron run queues every lead
+with status *ready* that passes the checks above, so setting a lead to *ready*
+becomes the only review. Leads that fail a check are skipped and logged.
+
+## Sending
+
+`hook_cron()` sends queued messages oldest first. It sends only on the send days and inside the
+window (America/Toronto), never more than *Maximum per cron run* at a time
+(default 1), and never past the daily cap (default 5). Just before sending, it checks
+suppression, the lead status and "one per organization" again. If a message is refused or
+the SMTP transport fails, the message is set to *failed* and the reason is logged (channel `liquid_leads`).
+
+Headers: From, Reply-To, Bcc, Message-ID, List-Unsubscribe (https + mailto),
+List-Unsubscribe-Post. There is no tracking pixel and no click tracking.
+
+### Mail plugin
+
+The module adds no contrib module and makes no composer changes. Core's experimental `symfony_mailer` plugin
+already uses symfony/mailer, but it sends plain text only. `LeadsHtmlMailer` extends it to
+send `multipart/alternative` (HTML + text). It applies **only** to mail sent by
+this module. A config override sets `system.mail:interface.liquid_leads`, so contact
+forms, password resets and other site mail are not affected, and a config import cannot
+remove the override.
+
+## SMTP transport (settings.php: no credentials in config)
+
+Add the DSN to `web/sites/default/settings.php` on the live site, or to a
+settings.local.php that settings.php includes. URL-encode the password if it
+has special characters. Use a Zoho **app-specific password** if 2FA is on.
+
+```php
+// Lead outreach SMTP (Zoho). SSL on 465:
+$settings['liquid_leads_mailer_dsn'] = 'smtps://peter%40migrations.liquidcms.ca:APP_PASSWORD@smtppro.zoho.com:465';
+// or STARTTLS on 587:
+// $settings['liquid_leads_mailer_dsn'] = 'smtp://peter%40migrations.liquidcms.ca:APP_PASSWORD@smtppro.zoho.com:587';
+```
+
+Zoho's host depends on the account: `smtppro.zoho.com` for domain (organization)
+mailboxes, `smtp.zoho.com` for personal ones, and a regional variant
+(for example `smtppro.zohocloud.ca`) if the account is in another data center.
+Use the host shown in Zoho Mail → Settings → Mail Accounts → SMTP.
+
+The DSN is read in this order: `$settings['liquid_leads_mailer_dsn']`, then the
+`LIQUID_LEADS_MAILER_DSN` environment variable. On DDEV only, it falls back to
+Mailpit (`smtp://127.0.0.1:1025`). Without a DSN anywhere else, nothing is sent, the
+messages stay queued, and an error is logged. The status report shows whether
+a DSN is set.
+
+The **From address** must be the Zoho mailbox itself. Zoho rejects other senders.
+
+## Cron
+
+Run cron at least hourly on weekdays during the window, for example with a system crontab:
+
+```
+*/30 * * * 1-5 cd /path/to/site && vendor/bin/drush --uri=https://www.liquidcms.ca cron
+```
+
+Links in the email (unsubscribe, logo) use the **Public base URL** setting,
+because a cron run has no browser request to take the host from.

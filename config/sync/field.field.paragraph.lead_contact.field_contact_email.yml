@@ -1,0 +1,19 @@
+uuid: a9598af0-469d-4f3e-848b-d19b6f28671c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_contact_email
+    - paragraphs.paragraphs_type.lead_contact
+id: paragraph.lead_contact.field_contact_email
+field_name: field_contact_email
+entity_type: paragraph
+bundle: lead_contact
+label: Email
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

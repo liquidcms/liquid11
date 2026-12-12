@@ -1,0 +1,17 @@
+services:
+  liquid_leads.suppression:
+    class: Drupal\liquid_leads\Suppression
+    arguments: ['@database', '@config.factory', '@datetime.time']
+  liquid_leads.lead_manager:
+    class: Drupal\liquid_leads\LeadManager
+    arguments: ['@entity_type.manager', '@config.factory', '@liquid_leads.suppression', '@datetime.time', '@logger.channel.liquid_leads']
+  liquid_leads.sender:
+    class: Drupal\liquid_leads\Sender
+    arguments: ['@entity_type.manager', '@config.factory', '@liquid_leads.lead_manager', '@liquid_leads.suppression', '@plugin.manager.mail', '@datetime.time', '@logger.channel.liquid_leads', '@extension.list.theme']
+  logger.channel.liquid_leads:
+    parent: logger.channel_base
+    arguments: ['liquid_leads']
+  liquid_leads.mail_interface_override:
+    class: Drupal\liquid_leads\Config\MailInterfaceOverride
+    tags:
+      - { name: config.factory.override, priority: 5 }

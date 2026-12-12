@@ -1,0 +1,65 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_lead_region
+field_name: field_lead_region
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: CA-AB
+      label: 'Canada: Alberta'
+    -
+      value: CA-BC
+      label: 'Canada: British Columbia'
+    -
+      value: CA-MB
+      label: 'Canada: Manitoba'
+    -
+      value: CA-NB
+      label: 'Canada: New Brunswick'
+    -
+      value: CA-NL
+      label: 'Canada: Newfoundland and Labrador'
+    -
+      value: CA-NS
+      label: 'Canada: Nova Scotia'
+    -
+      value: CA-NT
+      label: 'Canada: Northwest Territories'
+    -
+      value: CA-NU
+      label: 'Canada: Nunavut'
+    -
+      value: CA-ON
+      label: 'Canada: Ontario'
+    -
+      value: CA-PE
+      label: 'Canada: Prince Edward Island'
+    -
+      value: CA-QC
+      label: 'Canada: Quebec'
+    -
+      value: CA-SK
+      label: 'Canada: Saskatchewan'
+    -
+      value: CA-YT
+      label: 'Canada: Yukon'
+    -
+      value: US
+      label: 'United States'
+    -
+      value: OTHER
+      label: Other
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

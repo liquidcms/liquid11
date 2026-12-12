@@ -1,0 +1,16 @@
+name: 'Liquid Leads'
+type: module
+description: 'Lead outreach for LiquidCMS: queue and send one intro email per lead, with unsubscribe and suppression.'
+package: Custom
+core_version_requirement: ^11
+configure: liquid_leads.settings
+dependencies:
+  - drupal:datetime
+  - drupal:link
+  - drupal:node
+  - drupal:options
+  - drupal:views
+  - entity_reference_revisions:entity_reference_revisions
+  - message:message
+  - paragraphs:paragraphs
+  - token:token

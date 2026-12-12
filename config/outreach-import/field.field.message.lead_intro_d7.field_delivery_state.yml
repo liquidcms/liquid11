@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.message.field_delivery_state
+    - message.template.lead_intro_d7
+  module:
+    - options
+id: message.lead_intro_d7.field_delivery_state
+field_name: field_delivery_state
+entity_type: message
+bundle: lead_intro_d7
+label: 'Delivery state'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

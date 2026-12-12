@@ -1,0 +1,19 @@
+uuid: 5e2a6969-c561-40d6-9062-5aab7b770713
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_contact_title
+    - paragraphs.paragraphs_type.lead_contact
+id: paragraph.lead_contact.field_contact_title
+field_name: field_contact_title
+entity_type: paragraph
+bundle: lead_contact
+label: Title
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

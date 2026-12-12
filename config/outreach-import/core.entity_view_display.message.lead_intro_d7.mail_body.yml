@@ -1,0 +1,28 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.message.mail_body
+    - field.field.message.lead_intro_d7.field_delivery_state
+    - field.field.message.lead_intro_d7.field_lead
+    - field.field.message.lead_intro_d7.field_mail_message_id
+    - field.field.message.lead_intro_d7.field_recipient_email
+    - field.field.message.lead_intro_d7.field_sent_time
+    - message.template.lead_intro_d7
+id: message.lead_intro_d7.mail_body
+targetEntityType: message
+bundle: lead_intro_d7
+mode: mail_body
+content:
+  partial_1:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_delivery_state: true
+  field_lead: true
+  field_mail_message_id: true
+  field_recipient_email: true
+  field_sent_time: true
+  partial_0: true

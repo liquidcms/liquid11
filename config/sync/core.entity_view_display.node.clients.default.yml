@@ -6,8 +6,20 @@ dependencies:
     - field.field.node.clients.body
     - field.field.node.clients.field_currency
     - field.field.node.clients.field_image
+    - field.field.node.clients.field_intro_sent
+    - field.field.node.clients.field_lead_campaign
+    - field.field.node.clients.field_lead_contacts
+    - field.field.node.clients.field_lead_drupal_version
+    - field.field.node.clients.field_lead_notes
+    - field.field.node.clients.field_lead_region
+    - field.field.node.clients.field_lead_replied
+    - field.field.node.clients.field_lead_source
+    - field.field.node.clients.field_lead_status
+    - field.field.node.clients.field_lead_website
     - field.field.node.clients.field_skip_invoice_number
     - field.field.node.clients.field_tax_rate
+    - field.field.node.clients.field_version_checked
+    - field.field.node.clients.field_version_evidence
     - node.type.clients
   module:
     - text
@@ -32,5 +44,17 @@ content:
 hidden:
   field_currency: true
   field_image: true
+  field_intro_sent: true
+  field_lead_campaign: true
+  field_lead_contacts: true
+  field_lead_drupal_version: true
+  field_lead_notes: true
+  field_lead_region: true
+  field_lead_replied: true
+  field_lead_source: true
+  field_lead_status: true
+  field_lead_website: true
   field_skip_invoice_number: true
   field_tax_rate: true
+  field_version_checked: true
+  field_version_evidence: true

@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.message.field_sent_time
+    - message.template.lead_intro_d7
+  module:
+    - datetime
+id: message.lead_intro_d7.field_sent_time
+field_name: field_sent_time
+entity_type: message
+bundle: lead_intro_d7
+label: 'Sent time'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

@@ -1,0 +1,4 @@
+org name,website,region,version,version evidence,version checked,source,contact name,title,email,email source,email verified,consent basis,consent url,consent note,primary,status
+Example Widgets Inc.,https://www.example.com,CA-ON,7,"Generator meta tag: Drupal 7 (http://drupal.org); /misc/drupal.js present",2026-12-11,publicwww,Jane Doe,Executive Director,jane.doe@example.com,Staff page,2026-12-11,published,https://www.example.com/about/staff,"Email listed on staff page, no 'no solicitation' statement",y,ready
+Example Widgets Inc.,https://www.example.com,CA-ON,7,,,publicwww,John Roe,Webmaster,webmaster@example.com,Contact page,,published,https://www.example.com/contact,,n,ready
+Sample Society,https://sample.example.org,US,7,"CHANGELOG.txt says Drupal 7.98",2026-12-11,scanner,Alex Smith,Communications Manager,alex@sample.example.org,Apollo,,,,,y,researched

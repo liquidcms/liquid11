@@ -1,0 +1,28 @@
+liquid_leads.settings:
+  path: '/admin/config/system/liquid-leads'
+  defaults:
+    _form: '\Drupal\liquid_leads\Form\SettingsForm'
+    _title: 'Lead outreach'
+  requirements:
+    _permission: 'administer liquid leads'
+
+liquid_leads.unsubscribe:
+  path: '/unsubscribe/{lead}/{token}'
+  defaults:
+    _controller: '\Drupal\liquid_leads\Controller\UnsubscribeController::page'
+    _title: 'Unsubscribe'
+  requirements:
+    _access: 'TRUE'
+    lead: '\d+'
+  options:
+    no_cache: TRUE
+
+liquid_leads.unsubscribe_done:
+  path: '/unsubscribe/done'
+  defaults:
+    _controller: '\Drupal\liquid_leads\Controller\UnsubscribeController::done'
+    _title: 'Unsubscribed'
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE

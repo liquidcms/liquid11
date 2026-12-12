@@ -1,0 +1,32 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - message
+    - options
+id: message.field_delivery_state
+field_name: field_delivery_state
+entity_type: message
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: draft
+      label: Draft
+    -
+      value: queued
+      label: Queued
+    -
+      value: sent
+      label: Sent
+    -
+      value: failed
+      label: Failed
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

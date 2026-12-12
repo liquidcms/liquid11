@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_lead_drupal_version
+    - node.type.clients
+  module:
+    - options
+id: node.clients.field_lead_drupal_version
+field_name: field_lead_drupal_version
+entity_type: node
+bundle: clients
+label: 'Drupal version'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_integer

@@ -1,0 +1,49 @@
+liquid_leads.settings:
+  type: config_object
+  label: 'Lead outreach settings'
+  mapping:
+    from_address:
+      type: email
+      label: 'From address'
+    from_name:
+      type: label
+      label: 'From name'
+    reply_to:
+      type: email
+      label: 'Reply-To'
+    bcc:
+      type: string
+      label: 'BCC'
+    mailing_address:
+      type: string
+      label: 'Mailing address'
+    base_url:
+      type: string
+      label: 'Public base URL for links in email'
+    daily_cap:
+      type: integer
+      label: 'Daily cap'
+    per_run:
+      type: integer
+      label: 'Maximum per cron run'
+    window_start:
+      type: string
+      label: 'Send window start (HH:MM)'
+    window_end:
+      type: string
+      label: 'Send window end (HH:MM)'
+    timezone:
+      type: string
+      label: 'Time zone'
+    send_days:
+      type: sequence
+      label: 'Send days (ISO-8601, 1 = Monday)'
+      sequence:
+        type: integer
+        label: 'Day'
+    suppress_domain:
+      type: boolean
+      label: 'Suppress the whole domain of an unsubscribed address'
+    auto_queue:
+      type: boolean
+      label: 'Queue ready leads automatically on cron'

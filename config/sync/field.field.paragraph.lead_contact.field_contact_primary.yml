@@ -1,0 +1,21 @@
+uuid: d35bdd7e-8e42-4d03-9968-724afb1a0c69
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_contact_primary
+    - paragraphs.paragraphs_type.lead_contact
+id: paragraph.lead_contact.field_contact_primary
+field_name: field_contact_primary
+entity_type: paragraph
+bundle: lead_contact
+label: 'Primary contact'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

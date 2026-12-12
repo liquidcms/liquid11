@@ -1,0 +1,19 @@
+uuid: d2901022-0b13-4b2a-b50a-e5d04897a5ed
+langcode: en
+status: true
+dependencies:
+  module:
+    - link
+    - paragraphs
+id: paragraph.field_consent_url
+field_name: field_consent_url
+entity_type: paragraph
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

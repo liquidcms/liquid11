@@ -19,6 +19,7 @@ module:
   dblog: 0
   dynamic_page_cache: 0
   editor: 0
+  entity_reference_revisions: 0
   entityqueue: 0
   evolve_views: 0
   field: 0
@@ -37,6 +38,8 @@ module:
   media_library: 0
   menu_link_content: 0
   menu_ui: 0
+  message: 0
+  message_notify: 0
   mysql: 0
   node: 0
   options: 0
@@ -61,6 +64,7 @@ module:
   extlink: 1
   pathauto: 1
   views: 10
+  paragraphs: 11
   standard: 1000
 theme:
   olivero: 0

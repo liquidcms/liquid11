@@ -1,0 +1,18 @@
+uuid: 47013cf8-244c-42ba-8791-8f503a7cc6d0
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.field_contact_primary
+field_name: field_contact_primary
+entity_type: paragraph
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

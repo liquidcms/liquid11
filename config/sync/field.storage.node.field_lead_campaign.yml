@@ -1,0 +1,24 @@
+uuid: 40df1e64-1a3b-436b-b695-32754f746345
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_lead_campaign
+field_name: field_lead_campaign
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: redesign
+      label: Redesign
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

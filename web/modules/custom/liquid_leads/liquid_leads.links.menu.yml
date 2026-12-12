@@ -1,0 +1,5 @@
+liquid_leads.settings:
+  title: 'Lead outreach'
+  description: 'Sender, mailing address, daily cap and send window for lead intro emails.'
+  route_name: liquid_leads.settings
+  parent: system.admin_config_system

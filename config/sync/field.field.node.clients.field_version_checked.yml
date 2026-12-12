@@ -1,0 +1,21 @@
+uuid: 756d2b1d-ec36-4fa6-8162-b98b0538f1ca
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_version_checked
+    - node.type.clients
+  module:
+    - datetime
+id: node.clients.field_version_checked
+field_name: field_version_checked
+entity_type: node
+bundle: clients
+label: 'Version checked'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime

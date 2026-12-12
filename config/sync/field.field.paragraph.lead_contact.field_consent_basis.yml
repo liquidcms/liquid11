@@ -1,0 +1,21 @@
+uuid: 44a188e1-5316-46a0-a186-0390c1e7f1d8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_consent_basis
+    - paragraphs.paragraphs_type.lead_contact
+  module:
+    - options
+id: paragraph.lead_contact.field_consent_basis
+field_name: field_consent_basis
+entity_type: paragraph
+bundle: lead_contact
+label: 'Consent basis'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

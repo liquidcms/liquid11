@@ -1,0 +1,20 @@
+uuid: bbbe12e1-28ee-4753-9889-55f2f821020c
+langcode: en
+status: true
+dependencies:
+  module:
+    - datetime
+    - node
+id: node.field_version_checked
+field_name: field_version_checked
+entity_type: node
+type: datetime
+settings:
+  datetime_type: date
+module: datetime
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

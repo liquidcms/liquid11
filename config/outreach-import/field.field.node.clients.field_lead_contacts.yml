@@ -1,0 +1,30 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_lead_contacts
+    - node.type.clients
+    - paragraphs.paragraphs_type.lead_contact
+  module:
+    - entity_reference_revisions
+id: node.clients.field_lead_contacts
+field_name: field_lead_contacts
+entity_type: node
+bundle: clients
+label: Contacts
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      lead_contact: lead_contact
+    negate: 0
+    target_bundles_drag_drop:
+      lead_contact:
+        weight: 0
+        enabled: true
+field_type: entity_reference_revisions

@@ -1,0 +1,21 @@
+uuid: 41c59525-6e0a-4e8c-a64a-3008f71988bb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_lead_campaign
+    - node.type.clients
+  module:
+    - options
+id: node.clients.field_lead_campaign
+field_name: field_lead_campaign
+entity_type: node
+bundle: clients
+label: Campaign
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

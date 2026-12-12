@@ -1,0 +1,88 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for Liquid Leads.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Extension\Requirement\RequirementSeverity;
+use Drupal\liquid_leads\Plugin\Mail\LeadsHtmlMailer;
+
+/**
+ * Implements hook_schema().
+ */
+function liquid_leads_schema(): array {
+  $schema['liquid_leads_suppression'] = [
+    'description' => 'Addresses and domains that must never be emailed. Never purged.',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'email' => [
+        'type' => 'varchar',
+        'length' => 254,
+        'not null' => TRUE,
+        'default' => '',
+        'description' => 'Lower-cased address. Empty for a domain-only entry.',
+      ],
+      'domain' => [
+        'type' => 'varchar',
+        'length' => 253,
+        'not null' => TRUE,
+        'default' => '',
+        'description' => 'Lower-cased domain of the address.',
+      ],
+      'created' => [
+        'type' => 'int',
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+      'source' => [
+        'type' => 'varchar_ascii',
+        'length' => 32,
+        'not null' => TRUE,
+        'default' => 'manual',
+        'description' => 'link, list_header, manual or bounce.',
+      ],
+      'lead_nid' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => FALSE,
+        'description' => 'The lead node the entry came from, if any.',
+      ],
+    ],
+    'primary key' => ['id'],
+    'indexes' => [
+      'email' => ['email'],
+      'domain' => ['domain'],
+    ],
+  ];
+  return $schema;
+}
+
+/**
+ * Implements hook_requirements().
+ */
+function liquid_leads_requirements(string $phase): array {
+  $requirements = [];
+  if ($phase !== 'runtime') {
+    return $requirements;
+  }
+  $config = \Drupal::config('liquid_leads.settings');
+  $requirements['liquid_leads_mailing_address'] = [
+    'title' => t('Lead outreach: mailing address'),
+    'value' => $config->get('mailing_address') ? t('Set') : t('Not set: intro emails will not be queued or sent'),
+    'severity' => $config->get('mailing_address') ? RequirementSeverity::OK : RequirementSeverity::Warning,
+  ];
+  $dsn = LeadsHtmlMailer::dsn();
+  $requirements['liquid_leads_dsn'] = [
+    'title' => t('Lead outreach: SMTP transport'),
+    'value' => $dsn ? t('Configured (@scheme)', ['@scheme' => parse_url($dsn, PHP_URL_SCHEME) ?: '?']) : t('Not configured: set $settings[\'liquid_leads_mailer_dsn\'] in settings.php'),
+    'severity' => $dsn ? RequirementSeverity::OK : RequirementSeverity::Warning,
+  ];
+  return $requirements;
+}

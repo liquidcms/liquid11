@@ -1,0 +1,41 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - options
+id: node.field_lead_drupal_version
+field_name: field_lead_drupal_version
+entity_type: node
+type: list_integer
+settings:
+  allowed_values:
+    -
+      value: 6
+      label: 'Drupal 6'
+    -
+      value: 7
+      label: 'Drupal 7'
+    -
+      value: 8
+      label: 'Drupal 8'
+    -
+      value: 9
+      label: 'Drupal 9'
+    -
+      value: 10
+      label: 'Drupal 10'
+    -
+      value: 11
+      label: 'Drupal 11'
+    -
+      value: 0
+      label: 'Not Drupal'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

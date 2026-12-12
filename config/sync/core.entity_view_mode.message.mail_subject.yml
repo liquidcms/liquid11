@@ -1,0 +1,13 @@
+uuid: 2653f18d-1919-4ee6-95ba-5106e78fab21
+langcode: en
+status: true
+dependencies:
+  module:
+    - message
+_core:
+  default_config_hash: oEpQRdvbNOf_zOLFMVB72xOu09bAn8SQqlc7H2vI_-Q
+id: message.mail_subject
+label: 'Notify - Email subject'
+description: null
+targetEntityType: message
+cache: true

@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - liquid_leads
+    - node
+id: liquid_leads_mark_unsubscribed
+label: 'Mark lead unsubscribed'
+type: node
+plugin: liquid_leads_mark_unsubscribed
+configuration: {  }

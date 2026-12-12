@@ -1,0 +1,22 @@
+uuid: 45b2ecc8-ad50-4ef7-9ebb-e6a8656c4177
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_lead_notes
+    - node.type.clients
+  module:
+    - text
+id: node.clients.field_lead_notes
+field_name: field_lead_notes
+entity_type: node
+bundle: clients
+label: 'Lead notes'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

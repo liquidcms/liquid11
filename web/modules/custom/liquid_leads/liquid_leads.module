@@ -1,0 +1,165 @@
+<?php
+
+/**
+ * @file
+ * Lead outreach: mail, cron sending, tokens and Views integration.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Render\BubbleableMetadata;
+use Drupal\Core\Render\Markup;
+use Drupal\message\MessageInterface;
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_mail().
+ */
+function liquid_leads_mail(string $key, array &$message, array $params): void {
+  if ($key !== 'intro') {
+    return;
+  }
+  $config = \Drupal::config('liquid_leads.settings');
+  $from_address = (string) $config->get('from_address');
+  $from_name = str_replace('"', '', (string) $config->get('from_name'));
+  $from = $from_name !== '' ? '"' . $from_name . '" <' . $from_address . '>' : $from_address;
+
+  $message['from'] = $from_address;
+  $message['subject'] = $params['subject'];
+  $message['body'] = [Markup::create($params['html'])];
+
+  $headers = &$message['headers'];
+  // The envelope sender must be the authenticated mailbox, so drop the
+  // site-mail defaults that MailManager adds.
+  unset($headers['Sender'], $headers['Return-Path'], $headers['Errors-To'], $headers['X-Mailer']);
+  $headers['From'] = $from;
+  if ($reply_to = trim((string) $config->get('reply_to'))) {
+    $headers['Reply-To'] = $reply_to;
+  }
+  if ($bcc = trim((string) $config->get('bcc'))) {
+    $headers['Bcc'] = $bcc;
+  }
+  $mailto = $reply_to ?: $from_address;
+  $headers['List-Unsubscribe'] = '<' . $params['unsubscribe_url'] . '>, <mailto:' . $mailto . '?subject=unsubscribe>';
+  $headers['List-Unsubscribe-Post'] = 'List-Unsubscribe=One-Click';
+  $headers['Message-ID'] = '<' . $params['message_id'] . '>';
+}
+
+/**
+ * Implements hook_cron().
+ */
+function liquid_leads_cron(): void {
+  \Drupal::service('liquid_leads.lead_manager')->autoQueue();
+  $summary = \Drupal::service('liquid_leads.sender')->run();
+  if ($summary['sent'] || $summary['failed']) {
+    \Drupal::logger('liquid_leads')->info('Cron: @sent sent, @failed failed.', ['@sent' => $summary['sent'], '@failed' => $summary['failed']]);
+  }
+}
+
+/**
+ * Implements hook_token_info().
+ */
+function liquid_leads_token_info(): array {
+  return [
+    'types' => [
+      'contact' => [
+        'name' => t('Lead contact'),
+        'description' => t('The primary contact of the lead a message is about.'),
+        'needs-data' => 'message',
+      ],
+      'liquid_leads' => [
+        'name' => t('Lead outreach'),
+        'description' => t('Values from the Lead outreach settings.'),
+      ],
+    ],
+    'tokens' => [
+      'contact' => [
+        'first-name' => [
+          'name' => t('First name'),
+          'description' => t('First word of the primary contact\'s name, or "there".'),
+        ],
+        'name' => [
+          'name' => t('Name'),
+          'description' => t('Full name of the primary contact.'),
+        ],
+      ],
+      'message' => [
+        'unsubscribe-url' => [
+          'name' => t('Unsubscribe URL'),
+          'description' => t('Absolute one-time-token unsubscribe link for the message recipient.'),
+        ],
+      ],
+      'liquid_leads' => [
+        'mailing-address' => [
+          'name' => t('Mailing address'),
+          'description' => t('The postal mailing address, on one line.'),
+        ],
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_tokens().
+ */
+function liquid_leads_tokens(string $type, array $tokens, array $data, array $options, BubbleableMetadata $bubbleable_metadata): array {
+  $replacements = [];
+  /** @var \Drupal\liquid_leads\LeadManager $manager */
+  $manager = \Drupal::service('liquid_leads.lead_manager');
+
+  if ($type === 'liquid_leads') {
+    $bubbleable_metadata->addCacheableDependency(\Drupal::config('liquid_leads.settings'));
+    foreach ($tokens as $name => $original) {
+      if ($name === 'mailing-address') {
+        $replacements[$original] = $manager->mailingAddressLine();
+      }
+    }
+    return $replacements;
+  }
+
+  // Find the lead: from a message's field_lead, or a lead node passed in.
+  $lead = NULL;
+  $message = $data['message'] ?? NULL;
+  if ($message instanceof MessageInterface && $message->hasField('field_lead')) {
+    $lead = $message->get('field_lead')->entity;
+  }
+  elseif (($data['node'] ?? NULL) instanceof NodeInterface) {
+    $lead = $data['node'];
+  }
+
+  if ($type === 'contact') {
+    $contact = $lead instanceof NodeInterface ? $manager->getPrimaryContact($lead) : NULL;
+    foreach ($tokens as $name => $original) {
+      match ($name) {
+        'first-name' => $replacements[$original] = $manager->firstName($contact),
+        'name' => $replacements[$original] = $contact ? (string) $contact->get('field_contact_name')->value : '',
+        default => NULL,
+      };
+    }
+  }
+
+  if ($type === 'message' && isset($tokens['unsubscribe-url']) && $message instanceof MessageInterface && $lead instanceof NodeInterface) {
+    $email = $message->hasField('field_recipient_email') ? (string) $message->get('field_recipient_email')->value : '';
+    if ($email === '' && ($contact = $manager->getPrimaryContact($lead))) {
+      $email = (string) $contact->get('field_contact_email')->value;
+    }
+    if ($email !== '') {
+      $replacements[$tokens['unsubscribe-url']] = $manager->unsubscribeUrl($lead->id(), $email);
+    }
+  }
+
+  return $replacements;
+}
+
+/**
+ * Implements hook_views_data_alter().
+ */
+function liquid_leads_views_data_alter(array &$data): void {
+  $data['node_field_data']['liquid_leads_primary_contact'] = [
+    'title' => t('Lead primary contact'),
+    'help' => t('Name and email of the lead\'s primary contact.'),
+    'field' => [
+      'id' => 'liquid_leads_primary_contact',
+    ],
+  ];
+}

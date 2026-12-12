@@ -1,0 +1,20 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_email_verified
+    - paragraphs.paragraphs_type.lead_contact
+  module:
+    - datetime
+id: paragraph.lead_contact.field_email_verified
+field_name: field_email_verified
+entity_type: paragraph
+bundle: lead_contact
+label: 'Email verified'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: datetime
