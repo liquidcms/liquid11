@@ -47,6 +47,8 @@ final class LiquidLeadsCommands extends DrushCommands {
     protected EntityTypeManagerInterface $entityTypeManager,
     #[Autowire(service: 'liquid_leads.lead_manager')]
     protected LeadManager $leadManager,
+    #[Autowire(service: 'liquid_leads.suppression')]
+    protected Suppression $suppression,
   ) {
     parent::__construct();
   }
@@ -237,11 +239,48 @@ final class LiquidLeadsCommands extends DrushCommands {
     }
     $this->io()->listing($labels);
     if (!$this->io()->confirm(sprintf('Cancel these %d queued intro(s)? Their leads go back to ready.', count($messages)), FALSE)) {
+      $this->io()->writeln('Nothing cancelled (answer "yes", or add -y).');
       return;
     }
     // liquid_leads_entity_delete() puts each lead back to ready with a note.
     $storage->delete($messages);
     $this->logger()->success(sprintf('Cancelled %d queued intro(s).', count($messages)));
+  }
+
+  /**
+   * List the suppression list (addresses and domains never emailed).
+   */
+  #[CLI\Command(name: 'liquid-leads:suppressed', aliases: ['llsup'])]
+  #[CLI\Argument(name: 'search', description: 'Only entries containing this text.')]
+  #[CLI\Usage(name: 'drush llsup', description: 'Every suppressed address and domain.')]
+  #[CLI\Usage(name: 'drush llsup gmail.com', description: 'Entries containing gmail.com.')]
+  public function suppressed(string $search = ''): void {
+    $rows = [];
+    foreach ($this->suppression->list(0, 0, $search) as $r) {
+      $rows[] = [$r->email !== '' ? $r->email : '(whole domain) ' . $r->domain, $r->source, date('Y-m-d H:i', (int) $r->created), $r->lead_nid ?: ''];
+    }
+    if (!$rows) {
+      $this->io()->writeln($search !== '' ? "No entries match \"$search\"." : 'The suppression list is empty.');
+      return;
+    }
+    $this->io()->table(['address / domain', 'source', 'added', 'lead'], $rows);
+    $this->io()->writeln(count($rows) . ' entr' . (count($rows) === 1 ? 'y' : 'ies') . '.');
+  }
+
+  /**
+   * Remove an address (or a bare domain) from the suppression list.
+   */
+  #[CLI\Command(name: 'liquid-leads:suppressed-remove', aliases: ['llsup-remove'])]
+  #[CLI\Argument(name: 'value', description: 'An email address, or a domain to remove a whole-domain entry.')]
+  #[CLI\Usage(name: 'drush llsup-remove jane@example.com', description: 'jane@example.com can be emailed again.')]
+  public function suppressedRemove(string $value): void {
+    $n = $this->suppression->remove($value);
+    if ($n) {
+      $this->logger()->success("Removed $value from the suppression list. Lead statuses are unchanged.");
+    }
+    else {
+      $this->io()->writeln("$value is not on the suppression list.");
+    }
   }
 
   /**

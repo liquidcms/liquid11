@@ -1,0 +1,10 @@
+liquid_leads.leads_list:
+  title: 'Leads'
+  route_name: view.leads.page_1
+  parent_id: views_view:view.leads.page_1
+  weight: 0
+liquid_leads.suppression:
+  title: 'Suppression list'
+  route_name: liquid_leads.suppression
+  parent_id: views_view:view.leads.page_1
+  weight: 10

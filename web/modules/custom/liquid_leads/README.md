@@ -102,3 +102,13 @@ Run cron at least hourly on weekdays during the window, for example with a syste
 
 Links in the email (unsubscribe, logo) use the **Public base URL** setting,
 because a cron run has no browser request to take the host from.
+
+## Suppression list
+
+Content → Leads → **Suppression list** (`/admin/content/leads/suppressed`) shows
+every address and whole-domain entry that is never emailed, how it was added and
+the lead it came from. You can add an address or a domain by hand, and remove
+entries (removing does not change any lead's status).
+
+Drush: `drush llsup [search]` lists entries; `drush llsup-remove <email|domain>`
+removes one. Queue helpers: `drush llq [--all]` and `drush llq-clear [--lead=N] [-y]`.

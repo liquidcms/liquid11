@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - liquid_leads
+id: liquid_leads_cancel_intro
+label: 'Cancel queued intro'
+type: node
+plugin: liquid_leads_cancel_intro
+configuration: {  }

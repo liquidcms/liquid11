@@ -96,6 +96,68 @@ class Suppression {
   }
 
   /**
+   * Lists entries, newest first.
+   *
+   * @return object[]
+   *   Rows with id, email, domain, created, source, lead_nid.
+   */
+  public function list(int $limit = 0, int $offset = 0, string $search = ''): array {
+    $query = $this->database->select(self::TABLE, 's')->fields('s')->orderBy('created', 'DESC')->orderBy('id', 'DESC');
+    if ($search !== '') {
+      $like = '%' . $this->database->escapeLike(mb_strtolower(trim($search))) . '%';
+      $query->condition($query->orConditionGroup()->condition('email', $like, 'LIKE')->condition('domain', $like, 'LIKE'));
+    }
+    if ($limit) {
+      $query->range($offset, $limit);
+    }
+    return $query->execute()->fetchAll();
+  }
+
+  /**
+   * Counts entries matching a search.
+   */
+  public function count(string $search = ''): int {
+    $query = $this->database->select(self::TABLE, 's');
+    if ($search !== '') {
+      $like = '%' . $this->database->escapeLike(mb_strtolower(trim($search))) . '%';
+      $query->condition($query->orConditionGroup()->condition('email', $like, 'LIKE')->condition('domain', $like, 'LIKE'));
+    }
+    return (int) $query->countQuery()->execute()->fetchField();
+  }
+
+  /**
+   * Removes entries by id.
+   *
+   * @return int
+   *   Rows deleted.
+   */
+  public function removeIds(array $ids): int {
+    $ids = array_filter(array_map('intval', $ids));
+    return $ids ? (int) $this->database->delete(self::TABLE)->condition('id', $ids, 'IN')->execute() : 0;
+  }
+
+  /**
+   * Removes an address, or a domain-level entry when given a bare domain.
+   *
+   * @return int
+   *   Rows deleted.
+   */
+  public function remove(string $email_or_domain): int {
+    $value = static::normalize($email_or_domain);
+    if ($value === '') {
+      return 0;
+    }
+    $query = $this->database->delete(self::TABLE);
+    if (str_contains($value, '@')) {
+      $query->condition('email', $value);
+    }
+    else {
+      $query->condition('email', '')->condition('domain', $value);
+    }
+    return (int) $query->execute();
+  }
+
+  /**
    * Adds a whole domain to the list.
    */
   public function addDomain(string $domain, string $source = 'manual'): bool {

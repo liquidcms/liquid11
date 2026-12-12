@@ -26,3 +26,13 @@ liquid_leads.unsubscribe_done:
     _access: 'TRUE'
   options:
     no_cache: TRUE
+
+liquid_leads.suppression:
+  path: '/admin/content/leads/suppressed'
+  defaults:
+    _form: '\Drupal\liquid_leads\Form\SuppressionListForm'
+    _title: 'Suppression list'
+  requirements:
+    _permission: 'administer liquid leads'
+  options:
+    _admin_route: TRUE
