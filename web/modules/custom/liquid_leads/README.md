@@ -38,6 +38,14 @@ With **Queue ready leads automatically** on, each cron run queues every lead
 with status *ready* that passes the checks above, so setting a lead to *ready*
 becomes the only review. Leads that fail a check are skipped and logged.
 
+## Lead status flow
+
+*ready* → (Queue intro email) → **queued** → (cron sends) → *sent*.
+If a send fails or is refused, the message is marked failed, the lead goes back to *ready*,
+and the reason is appended to the lead's notes. Deleting a queued message also puts
+the lead back to *ready*. An unsubscribe always wins: the lead becomes *unsubscribed*
+and its queued message is cancelled.
+
 ## Sending
 
 `hook_cron()` sends queued messages oldest first. It sends only on the send days and inside the

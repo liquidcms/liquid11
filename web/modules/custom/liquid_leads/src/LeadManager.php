@@ -31,6 +31,14 @@ class LeadManager {
    */
   public const QUEUEABLE_STATUSES = ['ready'];
 
+  /**
+   * Lead statuses a queued intro may still be sent from.
+   *
+   * "ready" is accepted too, for intros queued before the "queued" status
+   * existed.
+   */
+  public const SENDABLE_STATUSES = ['queued', 'ready'];
+
   public function __construct(
     protected EntityTypeManagerInterface $entityTypeManager,
     protected ConfigFactoryInterface $configFactory,
@@ -213,6 +221,8 @@ class LeadManager {
     $message->set('field_recipient_email', Suppression::normalize((string) $contact->get('field_contact_email')->value));
     $message->set('field_delivery_state', 'queued');
     $message->save();
+    $lead->set('field_lead_status', 'queued');
+    $lead->save();
     $this->logger->info('Queued intro @mid for lead @nid (@title).', ['@mid' => $message->id(), '@nid' => $lead->id(), '@title' => $lead->label()]);
     return $message;
   }
@@ -252,6 +262,29 @@ class LeadManager {
       $count++;
     }
     return $count;
+  }
+
+  /**
+   * Puts a lead whose intro did not go out back to "ready".
+   *
+   * Only if it is still "queued": an unsubscribe (or any manual status
+   * change) wins. The reason is appended to the lead's notes.
+   */
+  public function requeueable(NodeInterface $lead, string $why): void {
+    if ($lead->get('field_lead_status')->value !== 'queued') {
+      return;
+    }
+    $lead->set('field_lead_status', 'ready');
+    if ($lead->hasField('field_lead_notes')) {
+      $line = date('Y-m-d H:i', $this->time->getCurrentTime()) . ' intro not sent: ' . $why;
+      $notes = trim((string) $lead->get('field_lead_notes')->value);
+      $format = $lead->get('field_lead_notes')->format ?: 'plain_text';
+      $lead->set('field_lead_notes', [
+        'value' => $notes === '' ? $line : $notes . "\n" . $line,
+        'format' => $format,
+      ]);
+    }
+    $lead->save();
   }
 
   /**

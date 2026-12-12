@@ -57,6 +57,24 @@ function liquid_leads_cron(): void {
 }
 
 /**
+ * Implements hook_entity_delete().
+ *
+ * Deleting a queued intro Message puts its lead back to "ready".
+ */
+function liquid_leads_entity_delete(\Drupal\Core\Entity\EntityInterface $entity): void {
+  if (!$entity instanceof MessageInterface || !$entity->hasField('field_lead') || !$entity->hasField('field_delivery_state')) {
+    return;
+  }
+  if ($entity->get('field_delivery_state')->value !== 'queued') {
+    return;
+  }
+  $lead = $entity->get('field_lead')->entity;
+  if ($lead instanceof NodeInterface) {
+    \Drupal::service('liquid_leads.lead_manager')->requeueable($lead, 'its queued message was deleted');
+  }
+}
+
+/**
  * Implements hook_token_info().
  */
 function liquid_leads_token_info(): array {

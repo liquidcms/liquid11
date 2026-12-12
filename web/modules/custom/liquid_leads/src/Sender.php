@@ -153,7 +153,7 @@ class Sender {
     elseif ($this->suppression->isSuppressed($email)) {
       $problem = "$email is suppressed";
     }
-    elseif (!in_array($lead->get('field_lead_status')->value, LeadManager::QUEUEABLE_STATUSES, TRUE)) {
+    elseif (!in_array($lead->get('field_lead_status')->value, LeadManager::SENDABLE_STATUSES, TRUE)) {
       $problem = 'lead status is now "' . $lead->get('field_lead_status')->value . '"';
     }
     elseif ($this->leadManager->hasIntroSent($lead, (int) $message->id())) {
@@ -221,6 +221,10 @@ class Sender {
     $message->set('field_delivery_state', 'failed');
     $message->save();
     $this->logger->warning('Intro @mid not sent: @why.', ['@mid' => $message->id(), '@why' => $why]);
+    $lead = $message->get('field_lead')->entity;
+    if ($lead instanceof NodeInterface) {
+      $this->leadManager->requeueable($lead, $why);
+    }
   }
 
   /**
