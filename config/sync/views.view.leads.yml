@@ -55,6 +55,7 @@ display:
           include_exclude: include
           selected_actions:
             - liquid_leads_queue_intro
+            - liquid_leads_cancel_intro
             - liquid_leads_mark_unsubscribed
         title:
           id: title

@@ -1,0 +1,11 @@
+uuid: 71cab1cb-f79f-47d3-ac14-7450e8bbe8dd
+langcode: en
+status: true
+dependencies:
+  module:
+    - liquid_leads
+id: liquid_leads_cancel_intro
+label: 'Cancel queued intro'
+type: node
+plugin: liquid_leads_cancel_intro
+configuration: {  }
