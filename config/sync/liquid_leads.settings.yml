@@ -4,7 +4,7 @@ from_address: peter@migrations.liquidcms.ca
 from_name: 'Peter Lindstrom, LiquidCMS'
 reply_to: peter@liquidcms.ca
 bcc: peter@liquidcms.ca
-mailing_address: ''
+mailing_address: "104 Gladeview Private\r\nOttawa, ON\r\nK1T 4C5\r\nCANADA"
 base_url: 'https://www.liquidcms.ca'
 daily_cap: 5
 per_run: 1

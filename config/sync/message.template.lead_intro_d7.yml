@@ -19,7 +19,7 @@ text:
       <p>Recent advances in migration tools have dramatically reduced the cost of upgrading. In many cases, LiquidCMS can now migrate an existing Drupal 7 website to Drupal 11 for $2,500 CAD or less, retaining its existing design, content and functionality.</p>
       <p>I'm the founder of LiquidCMS and have over 20 years of Drupal development and architecture experience. My past projects include building UniversalMusic.com and serving as architect and lead developer for ConsumerSearch.com, then owned by The New York Times.</p>
       <p>If an upgrade is not already underway, I'd be happy to provide a free, no-obligation estimate for your website.</p>
-      <p>Regards,<br>Peter Lindstrom<br>Founder, LiquidCMS Inc.<br>https://www.liquidcms.ca<br>[mailing address] · peter@liquidcms.ca</p>
+      <p>Regards,<br>Peter Lindstrom<br>Founder, LiquidCMS Inc.<br>https://www.liquidcms.ca<br>[liquid_leads:mailing-address] · peter@liquidcms.ca</p>
       <p>If you prefer not to receive further emails from LiquidCMS, unsubscribe here: [message:unsubscribe-url] or simply reply to say so.</p>
     format: full_html
 settings:
