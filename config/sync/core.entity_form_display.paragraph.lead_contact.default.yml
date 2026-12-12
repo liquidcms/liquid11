@@ -16,7 +16,6 @@ dependencies:
   module:
     - datetime
     - link
-    - options
 id: paragraph.lead_contact.default
 targetEntityType: paragraph
 bundle: lead_contact

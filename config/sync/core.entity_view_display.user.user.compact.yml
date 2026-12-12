@@ -32,6 +32,7 @@ content:
     weight: 0
     region: content
 hidden:
+  created: true
   field_first_name: true
   field_full_name: true
   field_hourly_rate: true

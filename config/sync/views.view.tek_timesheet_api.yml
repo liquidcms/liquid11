@@ -3,12 +3,12 @@ langcode: en
 status: true
 dependencies:
   module:
-    - basic_auth
     - datetime
     - liquid_timesheets
     - node
     - rest
     - serialization
+    - text
     - user
 id: tek_timesheet_api
 label: 'TEK timesheet API'
@@ -137,11 +137,10 @@ display:
           required: true
       display_extenders: {  }
     cache_metadata:
-      max-age: 0
+      max-age: -1
       contexts:
         - 'languages:language_content'
         - 'languages:language_interface'
-        - request_format
         - url
         - user.permissions
       tags: {  }
@@ -174,7 +173,7 @@ display:
       auth:
         - basic_auth
     cache_metadata:
-      max-age: 0
+      max-age: -1
       contexts:
         - 'languages:language_content'
         - 'languages:language_interface'

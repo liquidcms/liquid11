@@ -1,0 +1,13 @@
+uuid: 56b2053c-cef1-4a94-8e2a-6109a382f8bf
+langcode: en
+status: true
+dependencies:
+  module:
+    - liquid_leads
+_core:
+  default_config_hash: J-_aLuiUc5kBXMbz5saTOs_eBX-eHH-rVx8QhlD_maw
+id: liquid_leads_queue_intro
+label: 'Queue intro email'
+type: node
+plugin: liquid_leads_queue_intro
+configuration: {  }

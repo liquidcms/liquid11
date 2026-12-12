@@ -15,7 +15,7 @@ dependencies:
     - image
     - link
     - path
-    - text
+    - text_with_summary
 id: node.dexp_portfolio.default
 targetEntityType: node
 bundle: dexp_portfolio

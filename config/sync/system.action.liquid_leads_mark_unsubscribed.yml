@@ -1,0 +1,13 @@
+uuid: f10c98e8-63aa-4066-942d-be33f2400c4e
+langcode: en
+status: true
+dependencies:
+  module:
+    - liquid_leads
+_core:
+  default_config_hash: pWGbLmUh-CuGQ7ivNKjWBRVcUpjhl3lCIvupi0b_hd8
+id: liquid_leads_mark_unsubscribed
+label: 'Mark lead unsubscribed'
+type: node
+plugin: liquid_leads_mark_unsubscribed
+configuration: {  }

@@ -27,10 +27,10 @@ dependencies:
     - field_group
     - image
     - link
-    - options
     - paragraphs
     - path
     - text
+    - text_with_summary
 third_party_settings:
   field_group:
     group_lead:

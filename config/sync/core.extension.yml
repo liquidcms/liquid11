@@ -33,6 +33,7 @@ module:
   layout_builder: 0
   layout_discovery: 0
   link: 0
+  liquid_leads: 0
   liquid_timesheets: 0
   media: 0
   media_library: 0
@@ -53,6 +54,7 @@ module:
   system: 0
   taxonomy: 0
   text: 0
+  text_with_summary: 0
   token: 0
   toolbar: 0
   update: 0
