@@ -104,7 +104,8 @@ final class LiquidLeadsCommands extends DrushCommands {
     $sender = \Drupal::service('liquid_leads.sender');
     $config = \Drupal::config('liquid_leads.settings');
     $this->io()->writeln(sprintf(
-      'Send window open now: %s | sent today: %d of %d | per cron run: %d | SMTP: %s | mailing address: %s | base URL: %s',
+      '%sSend window open now: %s | sent today: %d of %d | per cron run: %d | SMTP: %s | mailing address: %s | base URL: %s',
+      $config->get('sending_enabled') ? '' : "Sending disabled in settings (queued intros are held).\n",
       $sender->inWindow() ? 'yes' : 'no',
       $sender->sentToday(),
       (int) $config->get('daily_cap'),

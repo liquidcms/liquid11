@@ -78,6 +78,11 @@ function liquid_leads_requirements(string $phase): array {
     'value' => $config->get('mailing_address') ? t('Set') : t('Not set: intro emails will not be queued or sent'),
     'severity' => $config->get('mailing_address') ? RequirementSeverity::OK : RequirementSeverity::Warning,
   ];
+  $requirements['liquid_leads_sending'] = [
+    'title' => t('Lead outreach: sending'),
+    'value' => $config->get('sending_enabled') ? t('Enabled') : t('Disabled in Lead outreach settings: queued intros are held'),
+    'severity' => RequirementSeverity::Info,
+  ];
   $dsn = LeadsHtmlMailer::dsn();
   $requirements['liquid_leads_dsn'] = [
     'title' => t('Lead outreach: SMTP transport'),

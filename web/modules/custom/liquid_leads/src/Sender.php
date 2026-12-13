@@ -88,6 +88,10 @@ class Sender {
       $summary['reason'] = 'nothing queued';
       return $summary;
     }
+    if (!$config->get('sending_enabled')) {
+      $summary['reason'] = 'sending disabled in settings';
+      return $summary;
+    }
     if (!$this->inWindow()) {
       $summary['reason'] = 'outside the send window';
       return $summary;

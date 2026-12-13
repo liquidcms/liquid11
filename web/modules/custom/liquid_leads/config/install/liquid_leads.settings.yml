@@ -17,3 +17,4 @@ send_days:
   - 5
 suppress_domain: false
 auto_queue: false
+sending_enabled: false

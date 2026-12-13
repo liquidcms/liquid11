@@ -33,6 +33,20 @@ class SettingsForm extends ConfigFormBase {
   public function buildForm(array $form, FormStateInterface $form_state) {
     $config = $this->config('liquid_leads.settings');
 
+    $form['switches'] = ['#type' => 'details', '#title' => $this->t('On / off'), '#open' => TRUE];
+    $form['switches']['sending_enabled'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Sending enabled'),
+      '#description' => $this->t('Master switch for sending. When off, cron sends nothing; you can still review and queue leads, and they wait in the queue until this is turned on. Sending then follows the window, days and caps below.'),
+      '#default_value' => (bool) $config->get('sending_enabled'),
+    ];
+    $form['switches']['auto_queue'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Automatic queueing'),
+      '#description' => $this->t('When on, each cron run queues every lead with status "ready" that passes the queue checks, so setting a lead to ready is your only review. When off, queue leads yourself with the "Queue intro email" action on the Leads page. Independent of Sending enabled.'),
+      '#default_value' => (bool) $config->get('auto_queue'),
+    ];
+
     $form['sender'] = ['#type' => 'details', '#title' => $this->t('Sender'), '#open' => TRUE];
     $form['sender']['from_address'] = [
       '#type' => 'email',
@@ -124,12 +138,6 @@ class SettingsForm extends ConfigFormBase {
       '#default_value' => $config->get('suppress_domain'),
     ];
 
-    $form['schedule']['auto_queue'] = [
-      '#type' => 'checkbox',
-      '#title' => $this->t('Queue ready leads automatically'),
-      '#description' => $this->t('When on, each cron run queues every lead with status "ready" that passes the queue checks, so setting a lead to ready is the only review. When off (default), use the "Queue intro email" action on the Leads page.'),
-      '#default_value' => (bool) $config->get('auto_queue'),
-    ];
 
     $dsn = LeadsHtmlMailer::dsn();
     $form['transport'] = [
@@ -178,6 +186,7 @@ class SettingsForm extends ConfigFormBase {
       ->set('send_days', array_values(array_map('intval', array_filter($values['send_days']))))
       ->set('suppress_domain', (bool) $values['suppress_domain'])
       ->set('auto_queue', (bool) $values['auto_queue'])
+      ->set('sending_enabled', (bool) $values['sending_enabled'])
       ->save();
     parent::submitForm($form, $form_state);
   }

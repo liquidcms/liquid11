@@ -47,3 +47,6 @@ liquid_leads.settings:
     auto_queue:
       type: boolean
       label: 'Queue ready leads automatically on cron'
+    sending_enabled:
+      type: boolean
+      label: 'Sending enabled (master switch for the cron sender)'

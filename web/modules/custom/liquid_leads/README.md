@@ -129,3 +129,12 @@ link, so we can't tell who clicked. An unsubscribe (link or one-click) from any
 recipient therefore suppresses **all** recipients of that intro and sets the
 lead to Unsubscribed. The confirmation page lists the other addresses that
 will also be stopped.
+
+## On / off switches
+
+Lead outreach settings → **On / off**:
+
+- **Sending enabled** is the master switch for the cron sender, and it is off by default. While it is off, nothing is sent, but you can still review and queue leads. Queued intros wait until you switch it on, then go out within the window, days and caps. `drush llq` and the status report show when sending is disabled.
+- **Automatic queueing** (`auto_queue`), when on, makes cron queue every Ready lead that passes the checks. It is independent of sending.
+
+Lead gathering runs outside Drupal (scripts and CSV import), so it has no switch here.
