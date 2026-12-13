@@ -10,21 +10,14 @@ label: 'Lead intro: Drupal 7'
 description: 'First outreach email to the owner of a Drupal 7 site. Partial 0 = subject, partial 1 = HTML body.'
 text:
   -
-    value: 'Drupal 7 to Drupal 11 — migrations for $2,500 or less'
+    value: 'Drupal 7 to Drupal 11 Migration'
     format: plain_text
   -
-    value: |-
-      <p>Hi [contact:first-name],</p>
-      <p>I noticed that [message:field_lead:entity:title]'s website ([message:field_lead:entity:field_lead_website:uri]) is still running Drupal 7, which reached end of life in January 2025.</p>
-      <p>Recent advances in migration tools have dramatically reduced the cost of upgrading. In many cases, LiquidCMS can now migrate an existing Drupal 7 website to Drupal 11 for $2,500 CAD or less, retaining its existing design, content and functionality.</p>
-      <p>I'm the founder of LiquidCMS and have over 20 years of Drupal development and architecture experience. My past projects include building UniversalMusic.com and serving as architect and lead developer for ConsumerSearch.com, then owned by The New York Times.</p>
-      <p>If an upgrade is not already underway, I'd be happy to provide a free, no-obligation estimate for your website.</p>
-      <p>Regards,<br>Peter Lindstrom<br>Founder, LiquidCMS Inc.<br>https://www.liquidcms.ca<br>[liquid_leads:mailing-address] · peter@liquidcms.ca</p>
-      <p>If you prefer not to receive further emails from LiquidCMS, unsubscribe here: [message:unsubscribe-url] or simply reply to say so.</p>
+    value: "<p>Hi [contact:first-name],</p><p>I noticed that [message:field_lead:entity:title]'s website ([message:field_lead:entity:field_lead_website:uri]) is still running Drupal 7. Drupal 7 reached end of life in January 2025. Upgrading your site to Drupal 11 provides for better security, better performance and a much improved platform for future development.</p><p>Recent advances in migration tools have dramatically reduced the cost of upgrading. In many cases, LiquidCMS can now migrate an existing Drupal 7 website to Drupal 11 for $2,500 CAD and for many sites, even less. All the while retaining its existing design, content and functionality.</p><p>I'm the founder of LiquidCMS and have over 20 years of Drupal development and site architecture experience. My past projects include building UniversalMusic.com, sites for the The New York Times, Canadian Federal government, MIT and many others.</p><p>If an upgrade is not already underway, I'd be happy to provide a free, no-obligation estimate for your website.</p><p>Regards,</p><p>Peter Lindstrom<br>Founder, LiquidCMS Inc.<br><a href=\"https://www.liquidcms.ca\">https://www.liquidcms.ca</a><br>peter@liquidcms.ca<br>[liquid_leads:mailing-address]</p><p>If you prefer not to receive further emails from LiquidCMS, unsubscribe here: [message:unsubscribe-url] or simply reply to say so.</p>"
     format: full_html
 settings:
   'token options':
-    clear: false
+    clear: true
     'token replace': true
   purge_override: false
   purge_methods: {  }
