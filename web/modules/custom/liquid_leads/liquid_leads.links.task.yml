@@ -8,3 +8,8 @@ liquid_leads.suppression:
   route_name: liquid_leads.suppression
   parent_id: views_view:view.leads.page_1
   weight: 10
+liquid_leads.import:
+  title: 'Import leads'
+  route_name: liquid_leads.import
+  parent_id: views_view:view.leads.page_1
+  weight: 20

@@ -45,6 +45,14 @@ class PrimaryContact extends FieldPluginBase {
       $out[] = Html::escape($name !== '' ? $name : '?') . ($email !== '' ? '<br><small>' . Html::escape($email) . '</small>' : '');
     }
     $html = implode('<hr>', $out);
+    if ($cc = $manager->ccContacts($node)) {
+      $names = [];
+      foreach ($cc as $email => $c) {
+        $n = trim((string) $c->get('field_contact_name')->value);
+        $names[] = $n !== '' ? $n : $email;
+      }
+      $html .= '<br><small>' . Html::escape((string) $this->t('CC: @names', ['@names' => implode(', ', $names)])) . '</small>';
+    }
     if (count($primary) > 1) {
       $html = '<strong>' . Html::escape((string) $this->t('@n primaries!', ['@n' => count($primary)])) . '</strong><br>' . $html;
     }

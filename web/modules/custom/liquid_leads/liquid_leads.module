@@ -36,6 +36,9 @@ function liquid_leads_mail(string $key, array &$message, array $params): void {
   if ($reply_to = trim((string) $config->get('reply_to'))) {
     $headers['Reply-To'] = $reply_to;
   }
+  if (!empty($params['cc'])) {
+    $headers['Cc'] = implode(', ', $params['cc']);
+  }
   if ($bcc = trim((string) $config->get('bcc'))) {
     $headers['Bcc'] = $bcc;
   }

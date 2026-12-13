@@ -12,7 +12,7 @@ it as HTML with a plain-text alternative, inside a send window and under a daily
 | Leads list + bulk actions | `/admin/content/leads` (view `leads`, actions *Queue intro email*, *Mark lead unsubscribed*) |
 | Unsubscribe | `/unsubscribe/{nid}/{token}`: GET shows a button, POST unsubscribes; RFC 8058 one-click POST supported |
 | Suppression list | table `liquid_leads_suppression`, never purged; service `liquid_leads.suppression` → `isSuppressed($email)` |
-| CSV import | `drush liquid-leads:import file.csv [--dry-run]`; sample in `sample/leads-sample.csv` |
+| CSV import | Content → Leads → **Import leads** tab (paste CSV, Preview, Import), or `drush liquid-leads:import file.csv [--dry-run]`; same code (`LeadImporter`). Imported leads are status new (or researched), never ready. Sample in `sample/leads-sample.csv` |
 | Tokens | `[contact:first-name]`, `[contact:name]`, `[message:unsubscribe-url]`, `[liquid_leads:mailing-address]` |
 
 ## Rules for queueing (action *Queue intro email*)
@@ -112,3 +112,20 @@ entries (removing does not change any lead's status).
 
 Drush: `drush llsup [search]` lists entries; `drush llsup-remove <email|domain>`
 removes one. Queue helpers: `drush llq [--all]` and `drush llq-clear [--lead=N] [-y]`.
+
+## CC on intro
+
+Each contact has a **CC on intro** checkbox (CSV column `cc`: y/n). The intro goes
+**To** the primary contact, with up to 3 ticked contacts on **Cc**. A ticked contact
+is left out, with a dated line in the lead's notes, if it has no or an invalid
+email, is the primary itself, is suppressed, or is on a Canadian (CA-*) lead
+without a consent basis. The lead is never refused because of a CC. CCs
+suppressed after queueing are dropped at send time. The Message keeps the
+addresses actually copied (`field_cc_emails`). The Leads list shows
+"CC: names" under the primary contact.
+
+**Unsubscribe with CCs:** everyone on a shared email gets the same unsubscribe
+link, so we can't tell who clicked. An unsubscribe (link or one-click) from any
+recipient therefore suppresses **all** recipients of that intro and sets the
+lead to Unsubscribed. The confirmation page lists the other addresses that
+will also be stopped.

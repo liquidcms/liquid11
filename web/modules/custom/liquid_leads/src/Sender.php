@@ -179,6 +179,22 @@ class Sender {
       return NULL;
     }
 
+    // CCs: drop any address suppressed since queueing.
+    $cc = [];
+    if ($message->hasField('field_cc_emails')) {
+      foreach ($message->get('field_cc_emails') as $item) {
+        $cc_email = Suppression::normalize((string) $item->value);
+        if ($cc_email === '' || $cc_email === $email) {
+          continue;
+        }
+        if ($this->suppression->isSuppressed($cc_email)) {
+          $this->logger->notice('Intro @mid: not copying @cc, it is suppressed.', ['@mid' => $message->id(), '@cc' => $cc_email]);
+          continue;
+        }
+        $cc[] = $cc_email;
+      }
+    }
+
     $config = $this->configFactory->get('liquid_leads.settings');
     $unsubscribe_url = $this->leadManager->unsubscribeUrl($lead->id(), $email);
     $body = $this->linkify($body, $unsubscribe_url);
@@ -196,6 +212,7 @@ class Sender {
       'message_id' => $message_id,
       'lead_nid' => $lead->id(),
       'mid' => $message->id(),
+      'cc' => $cc,
     ];
     $result = $this->mailManager->mail('liquid_leads', 'intro', $email, 'en', $params, NULL, TRUE);
     if (empty($result['result'])) {
@@ -206,13 +223,17 @@ class Sender {
     $message->set('field_delivery_state', 'sent');
     $message->set('field_sent_time', gmdate(DateTimeItemInterface::DATETIME_STORAGE_FORMAT, $this->time->getCurrentTime()));
     $message->set('field_mail_message_id', '<' . $message_id . '>');
+    if ($message->hasField('field_cc_emails')) {
+      // Record who was actually copied.
+      $message->set('field_cc_emails', $cc);
+    }
     $message->save();
 
     $lead->set('field_intro_sent', $this->now()->format(DateTimeItemInterface::DATE_STORAGE_FORMAT));
     $lead->set('field_lead_status', 'sent');
     $lead->save();
 
-    $this->logger->notice('Sent intro @mid to @email for lead @nid (@title).', ['@mid' => $message->id(), '@email' => $email, '@nid' => $lead->id(), '@title' => $lead->label()]);
+    $this->logger->notice('Sent intro @mid to @email@cc for lead @nid (@title).', ['@mid' => $message->id(), '@email' => $email, '@cc' => $cc ? ' (CC ' . implode(', ', $cc) . ')' : '', '@nid' => $lead->id(), '@title' => $lead->label()]);
     return TRUE;
   }
 

@@ -1,0 +1,100 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.lead_contact.field_consent_basis
+    - field.field.paragraph.lead_contact.field_consent_note
+    - field.field.paragraph.lead_contact.field_consent_url
+    - field.field.paragraph.lead_contact.field_contact_email
+    - field.field.paragraph.lead_contact.field_contact_name
+    - field.field.paragraph.lead_contact.field_contact_cc
+    - field.field.paragraph.lead_contact.field_contact_primary
+    - field.field.paragraph.lead_contact.field_contact_title
+    - field.field.paragraph.lead_contact.field_email_source
+    - field.field.paragraph.lead_contact.field_email_verified
+    - paragraphs.paragraphs_type.lead_contact
+  module:
+    - datetime
+    - link
+id: paragraph.lead_contact.default
+targetEntityType: paragraph
+bundle: lead_contact
+mode: default
+content:
+  field_consent_basis:
+    type: options_select
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_consent_note:
+    type: string_textarea
+    weight: 6
+    region: content
+    settings:
+      rows: 4
+      placeholder: ''
+    third_party_settings: {  }
+  field_consent_url:
+    type: link_default
+    weight: 5
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_contact_email:
+    type: email_default
+    weight: 2
+    region: content
+    settings:
+      placeholder: ''
+      size: 60
+    third_party_settings: {  }
+  field_contact_name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_contact_primary:
+    type: boolean_checkbox
+    weight: 3
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_contact_cc:
+    type: boolean_checkbox
+    weight: 3
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_contact_title:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_email_source:
+    type: string_textfield
+    weight: 7
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_email_verified:
+    type: datetime_default
+    weight: 8
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

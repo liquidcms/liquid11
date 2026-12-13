@@ -41,8 +41,11 @@ class UnsubscribeForm extends FormBase {
     $form_state->set('lead', $lead);
     $form_state->set('email', $email);
     $form['#cache']['max-age'] = 0;
+    $scope = $lead instanceof NodeInterface ? $this->leadManager->unsubscribeScope($lead, $email) : [$email];
     $form['intro'] = [
-      '#markup' => '<p>' . $this->t('Stop all emails from LiquidCMS to <strong>@email</strong>?', ['@email' => $email]) . '</p>',
+      '#markup' => count($scope) > 1
+        ? '<p>' . $this->t('Stop all emails from LiquidCMS to <strong>@email</strong>?', ['@email' => $email]) . '</p><p>' . $this->t('Our email was sent to several people at your organization, so this also stops emails to: @others.', ['@others' => implode(', ', array_diff($scope, [$email]))]) . '</p>'
+        : '<p>' . $this->t('Stop all emails from LiquidCMS to <strong>@email</strong>?', ['@email' => $email]) . '</p>',
     ];
     $form['actions'] = ['#type' => 'actions'];
     $form['actions']['submit'] = [

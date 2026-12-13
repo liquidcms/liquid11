@@ -1,0 +1,18 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.message.field_cc_emails
+    - message.template.lead_intro_d7
+id: message.lead_intro_d7.field_cc_emails
+field_name: field_cc_emails
+entity_type: message
+bundle: lead_intro_d7
+label: 'CC addresses'
+description: 'Contacts copied on this intro.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: email

@@ -1,0 +1,22 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_contact_cc
+    - paragraphs.paragraphs_type.lead_contact
+id: paragraph.lead_contact.field_contact_cc
+field_name: field_contact_cc
+entity_type: paragraph
+bundle: lead_contact
+label: 'CC on intro'
+description: 'Copy this contact on the intro email sent to the primary contact (up to 3 CCs; ignored on the primary itself). Canadian leads: needs a consent basis.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

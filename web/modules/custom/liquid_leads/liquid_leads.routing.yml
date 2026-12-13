@@ -36,3 +36,13 @@ liquid_leads.suppression:
     _permission: 'administer liquid leads'
   options:
     _admin_route: TRUE
+
+liquid_leads.import:
+  path: '/admin/content/leads/import'
+  defaults:
+    _form: '\Drupal\liquid_leads\Form\ImportLeadsForm'
+    _title: 'Import leads'
+  requirements:
+    _permission: 'administer liquid leads'
+  options:
+    _admin_route: TRUE

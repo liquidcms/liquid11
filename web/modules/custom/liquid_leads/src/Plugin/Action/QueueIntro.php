@@ -65,8 +65,9 @@ class QueueIntro extends ActionBase implements ContainerFactoryPluginInterface {
         $refused[] = $entity->label() . ': ' . implode('; ', $errors);
         continue;
       }
-      $this->leadManager->queue($entity, (int) $this->currentUser->id());
-      $queued[] = $entity->label();
+      $message = $this->leadManager->queue($entity, (int) $this->currentUser->id());
+      $cc = $message->hasField('field_cc_emails') ? count($message->get('field_cc_emails')) : 0;
+      $queued[] = $entity->label() . ($cc ? ' (+' . $cc . ' CC)' : '');
     }
     if ($queued) {
       $this->messenger()->addStatus($this->formatPlural(count($queued), 'Queued 1 intro: @list.', 'Queued @count intros: @list.', ['@list' => implode(', ', $queued)]));

@@ -39,6 +39,11 @@ class LeadManager {
    */
   public const SENDABLE_STATUSES = ['queued', 'ready'];
 
+  /**
+   * Most contacts copied (CC) on one intro.
+   */
+  public const MAX_CC = 3;
+
   public function __construct(
     protected EntityTypeManagerInterface $entityTypeManager,
     protected ConfigFactoryInterface $configFactory,
@@ -210,6 +215,80 @@ class LeadManager {
   /**
    * Creates the queued intro Message for a lead that passed validation.
    */
+  /**
+   * Contacts to CC on the intro: "CC on intro" ticked, not the primary, a
+   * valid unsuppressed address, and (Canadian leads) a consent basis.
+   *
+   * @param array $skipped
+   *   Receives "email: reason" for ticked contacts left out.
+   *
+   * @return \Drupal\paragraphs\ParagraphInterface[]
+   *   Keyed by normalized email, at most MAX_CC.
+   */
+  public function ccContacts(NodeInterface $lead, array &$skipped = []): array {
+    $primary = $this->getPrimaryContact($lead);
+    $primary_email = $primary ? Suppression::normalize((string) $primary->get('field_contact_email')->value) : '';
+    $canadian = str_starts_with((string) $lead->get('field_lead_region')->value, 'CA-');
+    $out = [];
+    foreach ($this->getContacts($lead) as $contact) {
+      if (!$contact->hasField('field_contact_cc') || !$contact->get('field_contact_cc')->value || $contact->get('field_contact_primary')->value) {
+        continue;
+      }
+      $email = Suppression::normalize((string) $contact->get('field_contact_email')->value);
+      $label = $email !== '' ? $email : trim((string) $contact->get('field_contact_name')->value);
+      $why = match (TRUE) {
+        $email === '' => 'no email',
+        !filter_var($email, FILTER_VALIDATE_EMAIL) => 'not a valid email',
+        $email === $primary_email || isset($out[$email]) => 'duplicate address',
+        $this->suppression->isSuppressed($email) => 'on the suppression list',
+        $canadian && $contact->get('field_consent_basis')->isEmpty() => 'Canadian lead and no consent basis',
+        count($out) >= self::MAX_CC => 'more than ' . self::MAX_CC . ' CCs',
+        default => NULL,
+      };
+      if ($why) {
+        $skipped[] = "$label: $why";
+        continue;
+      }
+      $out[$email] = $contact;
+    }
+    return $out;
+  }
+
+  /**
+   * Every address a message went (or goes) to: To plus CC.
+   */
+  public function messageRecipients(MessageInterface $message): array {
+    $out = [];
+    if ($message->hasField('field_recipient_email')) {
+      $out[] = Suppression::normalize((string) $message->get('field_recipient_email')->value);
+    }
+    if ($message->hasField('field_cc_emails')) {
+      foreach ($message->get('field_cc_emails') as $item) {
+        $out[] = Suppression::normalize((string) $item->value);
+      }
+    }
+    return array_values(array_unique(array_filter($out)));
+  }
+
+  /**
+   * Addresses an unsubscribe by $email on this lead suppresses: $email plus
+   * everyone on any intro of this lead that $email received. We cannot tell
+   * which recipient of a shared (CC) email clicked, so all are suppressed.
+   */
+  public function unsubscribeScope(NodeInterface $lead, string $email): array {
+    $email = Suppression::normalize($email);
+    $out = [$email];
+    $storage = $this->entityTypeManager->getStorage('message');
+    $mids = $storage->getQuery()->accessCheck(FALSE)->condition('field_lead', $lead->id())->execute();
+    foreach ($storage->loadMultiple($mids) as $message) {
+      $recipients = $this->messageRecipients($message);
+      if (in_array($email, $recipients, TRUE)) {
+        $out = array_merge($out, $recipients);
+      }
+    }
+    return array_values(array_unique($out));
+  }
+
   public function queue(NodeInterface $lead, int $uid): MessageInterface {
     $contact = $this->getPrimaryContact($lead);
     /** @var \Drupal\message\MessageInterface $message */
@@ -219,9 +298,20 @@ class LeadManager {
     ]);
     $message->set('field_lead', $lead->id());
     $message->set('field_recipient_email', Suppression::normalize((string) $contact->get('field_contact_email')->value));
+    $skipped = [];
+    $cc = $this->ccContacts($lead, $skipped);
+    if ($message->hasField('field_cc_emails')) {
+      $message->set('field_cc_emails', array_keys($cc));
+    }
+    elseif ($cc) {
+      $skipped[] = 'template "' . $message->bundle() . '" has no CC field, nobody copied';
+    }
     $message->set('field_delivery_state', 'queued');
     $message->save();
     $lead->set('field_lead_status', 'queued');
+    if ($skipped) {
+      $this->addNote($lead, 'not CC\'d on intro: ' . implode('; ', $skipped));
+    }
     $lead->save();
     $this->logger->info('Queued intro @mid for lead @nid (@title).', ['@mid' => $message->id(), '@nid' => $lead->id(), '@title' => $lead->label()]);
     return $message;
@@ -385,9 +475,7 @@ class LeadManager {
       ->condition('field_lead', $lead->id())
       ->execute();
     foreach ($this->entityTypeManager->getStorage('message')->loadMultiple($mids) as $message) {
-      if ($message->hasField('field_recipient_email')) {
-        $candidates[] = (string) $message->get('field_recipient_email')->value;
-      }
+      $candidates = array_merge($candidates, $this->messageRecipients($message));
     }
     foreach (array_unique(array_filter(array_map([Suppression::class, 'normalize'], $candidates))) as $email) {
       if (hash_equals($this->unsubscribeToken($lead->id(), $email), $token)) {
@@ -404,7 +492,11 @@ class LeadManager {
    *   Addresses to suppress.
    */
   public function unsubscribe(NodeInterface $lead, array $emails, string $source): void {
+    $all = [];
     foreach ($emails as $email) {
+      $all = array_merge($all, $this->unsubscribeScope($lead, $email));
+    }
+    foreach (array_unique($all) as $email) {
       if ($this->suppression->add($email, $source, (int) $lead->id())) {
         $this->logger->notice('Suppressed @email (source: @source, lead @nid).', ['@email' => $email, '@source' => $source, '@nid' => $lead->id()]);
       }
