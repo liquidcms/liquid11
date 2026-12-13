@@ -1,3 +1,4 @@
 # Lead data (names, emails) and API keys: keep out of git
 *.csv
 config.local.ini
+batches/
