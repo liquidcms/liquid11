@@ -1,0 +1,24 @@
+_core:
+  default_config_hash: shmJfiuIdWPIaSPhNt_N_ssWftC6auI8wxPF28YXgCE
+from_address: peter@migrations.liquidcms.ca
+from_name: 'Peter Lindstrom, LiquidCMS'
+reply_to: peter@liquidcms.ca
+bcc: peter@liquidcms.ca
+mailing_address: "104 Gladeview Private\r\nOttawa, ON\r\nK1T 4C5\r\nCANADA"
+base_url: 'https://www.liquidcms.ca'
+daily_cap: 5
+per_run: 1
+window_start: '09:00'
+window_end: '16:00'
+timezone: America/Toronto
+send_days:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+suppress_domain: false
+auto_queue: false
+sending_enabled: false
+gathering_enabled: false
+allow_ca_unpublished: true

@@ -20,6 +20,9 @@ settings:
     -
       value: express
       label: Express
+    -
+      value: unpublished_risk_accepted
+      label: 'Not published (Apollo; risk accepted)'
   allowed_values_function: ''
 module: options
 locked: false

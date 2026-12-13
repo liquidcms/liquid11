@@ -83,6 +83,12 @@ function liquid_leads_requirements(string $phase): array {
     'value' => $config->get('sending_enabled') ? t('Enabled') : t('Disabled in Lead outreach settings: queued intros are held'),
     'severity' => RequirementSeverity::Info,
   ];
+  $key_set = (string) (\Drupal\Core\Site\Settings::get('liquid_leads_api_key') ?: getenv('LIQUID_LEADS_API_KEY')) !== '';
+  $requirements['liquid_leads_gathering'] = [
+    'title' => t('Lead outreach: lead gathering API'),
+    'value' => ($config->get('gathering_enabled') ? t('Enabled') : t('Disabled in Lead outreach settings')) . ' / ' . ($key_set ? t('API key set') : t('no API key ($settings[\'liquid_leads_api_key\'])')),
+    'severity' => RequirementSeverity::Info,
+  ];
   $dsn = LeadsHtmlMailer::dsn();
   $requirements['liquid_leads_dsn'] = [
     'title' => t('Lead outreach: SMTP transport'),

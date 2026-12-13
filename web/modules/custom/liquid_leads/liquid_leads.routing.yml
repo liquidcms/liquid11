@@ -46,3 +46,23 @@ liquid_leads.import:
     _permission: 'administer liquid leads'
   options:
     _admin_route: TRUE
+
+liquid_leads.api_status:
+  path: '/api/leads/status'
+  defaults:
+    _controller: '\Drupal\liquid_leads\Controller\LeadsApiController::status'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+
+liquid_leads.api_import:
+  path: '/api/leads/import'
+  defaults:
+    _controller: '\Drupal\liquid_leads\Controller\LeadsApiController::import'
+  methods: [POST]
+  requirements:
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE

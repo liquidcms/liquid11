@@ -40,6 +40,12 @@ class SettingsForm extends ConfigFormBase {
       '#description' => $this->t('Master switch for sending. When off, cron sends nothing; you can still review and queue leads, and they wait in the queue until this is turned on. Sending then follows the window, days and caps below.'),
       '#default_value' => (bool) $config->get('sending_enabled'),
     ];
+    $form['switches']['gathering_enabled'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Lead gathering enabled'),
+      '#description' => $this->t('When off, the lead-gathering script stops and the import API (/api/leads/import) refuses new leads. The Import leads tab and drush import still work.'),
+      '#default_value' => (bool) $config->get('gathering_enabled'),
+    ];
     $form['switches']['auto_queue'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Automatic queueing'),
@@ -131,6 +137,12 @@ class SettingsForm extends ConfigFormBase {
       ],
       '#default_value' => array_map('intval', (array) $config->get('send_days')),
     ];
+    $form['schedule']['allow_ca_unpublished'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Allow Canadian contacts without published consent'),
+      '#description' => $this->t('CASL: a Canadian (CA-*) contact normally needs a consent basis such as "Conspicuously published". When this is on, a contact whose basis is "Not published (Apollo; risk accepted)" may also be emailed (as primary or CC). When off, those contacts are refused. Contacts with no consent basis at all are always refused.'),
+      '#default_value' => (bool) $config->get('allow_ca_unpublished'),
+    ];
     $form['schedule']['suppress_domain'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Suppress the whole domain'),
@@ -185,8 +197,10 @@ class SettingsForm extends ConfigFormBase {
       ->set('timezone', $values['timezone'])
       ->set('send_days', array_values(array_map('intval', array_filter($values['send_days']))))
       ->set('suppress_domain', (bool) $values['suppress_domain'])
+      ->set('allow_ca_unpublished', (bool) $values['allow_ca_unpublished'])
       ->set('auto_queue', (bool) $values['auto_queue'])
       ->set('sending_enabled', (bool) $values['sending_enabled'])
+      ->set('gathering_enabled', (bool) $values['gathering_enabled'])
       ->save();
     parent::submitForm($form, $form_state);
   }

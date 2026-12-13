@@ -50,3 +50,9 @@ liquid_leads.settings:
     sending_enabled:
       type: boolean
       label: 'Sending enabled (master switch for the cron sender)'
+    gathering_enabled:
+      type: boolean
+      label: 'Lead gathering enabled (the import API accepts leads)'
+    allow_ca_unpublished:
+      type: boolean
+      label: 'Allow Canadian contacts whose consent basis is "not published (risk accepted)"'

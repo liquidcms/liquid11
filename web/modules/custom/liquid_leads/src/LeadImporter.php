@@ -41,6 +41,7 @@ class LeadImporter {
     'cc' => 'cc',
     'status' => 'status',
     'campaign' => 'campaign',
+    'notes' => 'notes',
   ];
 
   /**
@@ -220,6 +221,13 @@ class LeadImporter {
   }
 
   /**
+   * Normalized websites of all existing leads (for the gathering script).
+   */
+  public function knownSites(): array {
+    return array_keys($this->existingSites());
+  }
+
+  /**
    * Map of normalized website => nid for existing leads.
    */
   protected function existingSites(): array {
@@ -299,6 +307,9 @@ class LeadImporter {
     }
     if ($d = $this->date($r['checked'] ?? '')) {
       $values['field_version_checked'] = $d;
+    }
+    if (($r['notes'] ?? '') !== '') {
+      $values['field_lead_notes'] = ['value' => $r['notes'], 'format' => 'plain_text'];
     }
     return array_filter($values, static fn ($v) => $v !== NULL);
   }

@@ -1,0 +1,16 @@
+# PublicWWW free tier, "Drupal 7 (http://drupal.org)" site:ca and site:edu, 2026-12-13
+https://www.mcgill.ca
+https://www.lakeheadu.ca
+https://tpasc.ca
+https://www.ontariondp.ca
+https://nslegislature.ca
+https://www.bcndp.ca
+https://www.ocua.ca
+https://cjsf.ca
+https://axismedical.ca
+https://omsw.ca
+https://www.ohlone.edu
+https://www.wi.edu
+https://www.desu.edu
+https://www.tbr.edu
+https://www.sterling.edu

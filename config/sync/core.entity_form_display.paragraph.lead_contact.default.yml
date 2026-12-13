@@ -8,6 +8,7 @@ dependencies:
     - field.field.paragraph.lead_contact.field_consent_url
     - field.field.paragraph.lead_contact.field_contact_email
     - field.field.paragraph.lead_contact.field_contact_name
+    - field.field.paragraph.lead_contact.field_contact_cc
     - field.field.paragraph.lead_contact.field_contact_primary
     - field.field.paragraph.lead_contact.field_contact_title
     - field.field.paragraph.lead_contact.field_email_source
@@ -42,6 +43,13 @@ content:
     settings:
       placeholder_url: ''
       placeholder_title: ''
+    third_party_settings: {  }
+  field_contact_cc:
+    type: boolean_checkbox
+    weight: 3
+    region: content
+    settings:
+      display_label: true
     third_party_settings: {  }
   field_contact_email:
     type: email_default

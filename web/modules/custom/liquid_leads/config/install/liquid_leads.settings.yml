@@ -18,3 +18,5 @@ send_days:
 suppress_domain: false
 auto_queue: false
 sending_enabled: false
+gathering_enabled: false
+allow_ca_unpublished: true

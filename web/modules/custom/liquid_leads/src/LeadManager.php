@@ -193,8 +193,8 @@ class LeadManager {
         $errors[] = (string) $this->t('@e is on the suppression list', ['@e' => $email]);
       }
       $region = (string) $lead->get('field_lead_region')->value;
-      if (str_starts_with($region, 'CA-') && $contact->get('field_consent_basis')->isEmpty()) {
-        $errors[] = (string) $this->t('Canadian lead (@r) but the primary contact has no consent basis', ['@r' => $region]);
+      if (str_starts_with($region, 'CA-') && ($why = $this->canadianConsentProblem($contact))) {
+        $errors[] = (string) $this->t('Canadian lead (@r): primary contact @why', ['@r' => $region, '@why' => $why]);
       }
     }
     if ($this->hasIntro($lead)) {
@@ -241,7 +241,7 @@ class LeadManager {
         !filter_var($email, FILTER_VALIDATE_EMAIL) => 'not a valid email',
         $email === $primary_email || isset($out[$email]) => 'duplicate address',
         $this->suppression->isSuppressed($email) => 'on the suppression list',
-        $canadian && $contact->get('field_consent_basis')->isEmpty() => 'Canadian lead and no consent basis',
+        $canadian && ($c = $this->canadianConsentProblem($contact)) !== NULL => "Canadian lead: $c",
         count($out) >= self::MAX_CC => 'more than ' . self::MAX_CC . ' CCs',
         default => NULL,
       };
@@ -252,6 +252,20 @@ class LeadManager {
       $out[$email] = $contact;
     }
     return $out;
+  }
+
+  /**
+   * Why a Canadian contact may not be emailed under CASL, or NULL if OK.
+   */
+  public function canadianConsentProblem(ParagraphInterface $contact): ?string {
+    $basis = (string) $contact->get('field_consent_basis')->value;
+    if ($basis === '') {
+      return 'has no consent basis';
+    }
+    if ($basis === 'unpublished_risk_accepted' && !$this->configFactory->get('liquid_leads.settings')->get('allow_ca_unpublished')) {
+      return 'consent basis is "not published" and that is switched off in Lead outreach settings';
+    }
+    return NULL;
   }
 
   /**

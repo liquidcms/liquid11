@@ -138,3 +138,16 @@ Lead outreach settings → **On / off**:
 - **Automatic queueing** (`auto_queue`), when on, makes cron queue every Ready lead that passes the checks. It is independent of sending.
 
 Lead gathering runs outside Drupal (scripts and CSV import), so it has no switch here.
+
+## Lead gathering API
+
+The lead-gathering script (`scripts/leadgen/push_leads.py`) sends leads over HTTPS:
+
+- `GET /api/leads/status` returns `gathering_enabled`, `sending_enabled`, the existing lead websites (`known_sites`) and the suppressed addresses and domains.
+- `POST /api/leads/import[?dry_run=1]` takes the same CSV as the Import leads tab, either as a `text/csv` body or as JSON (`{"csv": "...", "dry_run": true}` or `{"rows": [{...}]}`). It runs `LeadImporter`, so leads are created as new or researched only.
+
+Every request needs the header `X-Leads-Key`, which must match `$settings['liquid_leads_api_key']` in settings.local.php (or the env var `LIQUID_LEADS_API_KEY`).
+
+- A missing or wrong key gets a 403. After 10 bad attempts in an hour from one IP, that IP gets a 429.
+- When **Lead gathering enabled** is off, import returns 409.
+- Limits: 2 MB and 2,000 rows per request, and 60 imports per hour.
