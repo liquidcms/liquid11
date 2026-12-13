@@ -44,7 +44,9 @@ def check(url):
     years = [int(y) for y in re.findall(r"(?:©|&copy;|copyright)\s*(?:\d{4}\s*[-–]\s*)?((?:19|20)\d{2})", html, re.I)]
     footer_year = max(years) if years else ""
     credit = re.search(r"(?:site|website|web site|design(?:ed)?|developed|built|powered)\s+by\s*:?\s*(?:<[^>]+>\s*)*([A-Z][\w&.\- ]{2,40})", html)
+    t = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
     return {
+        "site_title": re.sub(r"\s+", " ", t.group(1)).strip()[:120] if t else "",
         "website": final if status else url,
         "http_status": status or html[:80],
         "version": version,
@@ -56,7 +58,7 @@ def check(url):
 
 if __name__ == "__main__":
     sites = [l.strip() for l in open(sys.argv[1]) if l.strip() and not l.startswith("#")]
-    w = csv.DictWriter(sys.stdout, fieldnames=["website","http_status","version","version_evidence","version_checked","footer_year","footer_credit"])
+    w = csv.DictWriter(sys.stdout, fieldnames=["site_title","website","http_status","version","version_evidence","version_checked","footer_year","footer_credit"])
     w.writeheader()
     for s in sites:
         w.writerow(check(s)); sys.stdout.flush()

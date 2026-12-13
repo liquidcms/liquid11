@@ -63,17 +63,24 @@ def prepare(text):
     out = io.StringIO(); csv.writer(out, lineterminator="\n").writerows(rows)
     return out.getvalue()
 
+COLUMNS = ["org name", "website", "region", "version", "version evidence", "version checked", "source",
+           "contact name", "title", "email", "email source", "email verified", "consent basis", "consent url",
+           "consent note", "primary", "cc", "status", "notes"]
+
+def load(site):
+    cfg = configparser.ConfigParser()
+    cfg.read(os.path.join(HERE, "config.local.ini"))
+    if site not in cfg or not cfg[site].get("key"):
+        sys.exit(f"No url/key for [{site}] in config.local.ini")
+    return cfg[site]["url"], cfg[site]["key"]
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("csv")
     ap.add_argument("--site", default="ddev")
     ap.add_argument("--import", dest="do_import", action="store_true")
     a = ap.parse_args()
-    cfg = configparser.ConfigParser()
-    cfg.read(os.path.join(HERE, "config.local.ini"))
-    if a.site not in cfg or not cfg[a.site].get("key"):
-        sys.exit(f"No url/key for [{a.site}] in config.local.ini")
-    base, key = cfg[a.site]["url"], cfg[a.site]["key"]
+    base, key = load(a.site)
 
     st, status = call(base, key, "/api/leads/status")
     if st != 200:
