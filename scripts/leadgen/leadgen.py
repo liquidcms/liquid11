@@ -1,6 +1,7 @@
 """Lead-gathering batch pipeline: sites -> verified D7 -> contacts -> push.
 
   python leadgen.py prep  NAME sites.txt [--site prod]  # filter, verify D7, scrape published emails
+  python leadgen.py chunk POOL NAME [--limit 25]        # big list: take the next 25 D7 sites from a prepped pool
   (Apollo step, done by Claude with the Apollo connector:
      search people at each domain in NAME/needs-apollo.csv -> NAME/candidates.csv
      python leadgen.py pick NAME                         -> NAME/reveal.csv (who to reveal)
@@ -67,7 +68,7 @@ def prep(a):
     sup_dom = {x.lower() for x in status["suppressed_domains"]}
     seen, sites, skipped = set(), [], []
     for line in open(a.sites, encoding="utf-8-sig"):
-        u = line.strip().split(",")[0].strip()
+        u = line.split("#")[0].strip().split(",")[0].strip()
         if not u or u.startswith("#") or u.lower() in ("url", "website", "domain"):
             continue
         s = norm_site(u)
@@ -208,6 +209,28 @@ def build(a):
     print("\n".join(report))
     print(f"\n{len({r['website'] for r in rows})} leads, {len(rows)} contacts -> leads.csv")
 
+# ---------------------------------------------------------------- chunk
+def chunk(a):
+    """Take the next N unprocessed D7 sites from a big prepped pool batch into a new batch."""
+    src, d = bdir(a.pool), bdir(a.name)
+    done_path = os.path.join(src, "processed.txt")
+    done = set(open(done_path, encoding="utf-8").read().split()) if os.path.exists(done_path) else set()
+    status = site_status(a.site)
+    if not status["gathering_enabled"]:
+        sys.exit("Lead gathering is switched off on the site; no batch taken (no credits spent).")
+    known = {norm_site(s) for s in status["known_sites"]}
+    ver = read(os.path.join(src, "verified.csv"))
+    todo = [r for r in ver if str(r["version"]) == "7" and norm_site(r["website"]) not in done | known][: a.limit]
+    doms = {norm_site(r["website"]) for r in todo}
+    fields = ["site_title", "website", "http_status", "version", "version_evidence", "version_checked", "footer_year", "footer_credit"]
+    write(os.path.join(d, "verified.csv"), todo, fields)
+    write(os.path.join(d, "published.csv"), [p for p in read(os.path.join(src, "published.csv")) if p["domain"] in doms], ["domain", "email", "found_on"])
+    write(os.path.join(d, "needs-apollo.csv"), [{"domain": norm_site(r["website"]), "site_title": r["site_title"]} for r in todo], ["domain", "site_title"])
+    with open(done_path, "a", encoding="utf-8") as f:
+        f.writelines(x + "\n" for x in sorted(doms))
+    left = sum(1 for r in ver if str(r["version"]) == "7") - len(done | doms)
+    print(f"{len(todo)} sites moved to batch {a.name}; about {max(left, 0)} D7 sites left in pool {a.pool}.")
+
 def push(a):
     sys.argv = ["push_leads.py", os.path.join(bdir(a.name), "leads.csv"), "--site", a.site] + (["--import"] if a.do_import else [])
     push_leads.main()
@@ -216,6 +239,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
     x = sp.add_parser("prep"); x.add_argument("name"); x.add_argument("sites"); x.add_argument("--site", default="prod"); x.set_defaults(f=prep)
+    x = sp.add_parser("chunk"); x.add_argument("pool"); x.add_argument("name"); x.add_argument("--limit", type=int, default=25); x.add_argument("--site", default="prod"); x.set_defaults(f=chunk)
     x = sp.add_parser("pick"); x.add_argument("name"); x.add_argument("--max-cc", type=int, default=1); x.set_defaults(f=pick)
     x = sp.add_parser("build"); x.add_argument("name"); x.add_argument("--source", default="publicwww"); x.set_defaults(f=build)
     x = sp.add_parser("push"); x.add_argument("name"); x.add_argument("--site", default="prod"); x.add_argument("--import", dest="do_import", action="store_true"); x.set_defaults(f=push)

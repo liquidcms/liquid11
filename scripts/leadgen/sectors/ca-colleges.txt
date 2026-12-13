@@ -1,0 +1,228 @@
+# Canadian colleges with an official website (Wikidata + Wikipedia lists, 2026-12-13)
+https://alrashid.ca  # Al-Rashid Islamic Institute
+https://algonquincollege.com  # Algonquin College
+https://aeipostsecondary.ca  # Anishinabek Educational Institute
+https://www1.carleton.ca  # Arthur Kroeger College of Public Affairs
+https://ashtoncollege.ca  # Ashton College
+https://public.assiniboine.net  # Assiniboine Community College
+https://augustinecollege.org  # Augustine College
+https://auroracollege.nt.ca  # Aurora College
+https://bayrivercollege.ca  # Bay River College
+https://bethany.sk.ca  # Bethany College
+https://bethune.yorku.ca  # Bethune College (York University)
+https://boothuc.ca  # Booth University College
+https://bowvalleycollege.ca  # Bow Valley College
+https://briercrest.ca  # Briercrest College and Seminary
+https://brightoncollege.com  # Brighton College
+https://bcit.ca  # British Columbia Institute of Technology
+https://cambriancollege.ca  # Cambrian College
+https://camosun.ca  # Camosun College
+https://canadachristiancollege.com  # Canada Christian College
+https://forces.gc.ca  # Canadian Army Command and Staff College
+https://canadiancollege.com  # Canadian College
+https://ccnm.edu  # Canadian College of Naturopathic Medicine
+https://cfc.forces.gc.ca  # Canadian Forces College
+https://cmcc.ca  # Canadian Memorial Chiropractic College
+https://canadorecollege.ca  # Canadore College
+https://uwindsor.ca  # Canterbury College
+https://collegecdi.ca  # CDI College
+https://centennialcollege.ca  # Centennial College
+https://ceccharlevoix.ca  # Centre d'études collégiales en Charlevoix
+https://centre-matapedien.qc.ca  # Centre matapédien d'études collégiales
+https://crc-lennox.qc.ca  # Champlain College Lennoxville
+https://champlainonline.com  # Champlain College Saint-Lambert
+https://slc.qc.ca  # Champlain College St. Lawrence
+https://admin.crc-sher.qc.ca  # Champlain Regional College
+https://nwcc.bc.ca  # Coast Mountain College
+https://cnc.bc.ca  # College of New Caledonia
+https://cna.nl.ca  # College of the North Atlantic
+https://cotr.bc.ca  # College of the Rockies
+https://collegeacadieipe.ca  # Collège Acadie Î.-P.-É.
+https://collegeahuntsic.qc.ca  # Collège Ahuntsic
+https://grasset.qc.ca  # Collège André-Grasset
+https://bart.qc.ca  # Collège Bart
+https://collegeboreal.ca  # Collège Boréal
+https://collegealma.ca  # Collège d'Alma
+https://bdeb.qc.ca  # Collège de Bois-de-Boulogne
+https://cmaisonneuve.qc.ca  # Collège de Maisonneuve
+https://crosemont.qc.ca  # Collège de Rosemont
+https://cegepvalleyfield.ca  # Collège de Valleyfield
+https://cgodin.qc.ca  # Collège Gérald-Godin
+https://cimf.ca  # collège international Marie-de-France
+https://brebeuf.qc.ca  # Collège Jean-de-Brébeuf
+https://clafleche.qc.ca  # Collège Laflèche
+https://clg.qc.ca  # Collège Lionel-Groulx
+https://cmontmorency.qc.ca  # Collège Montmorency
+https://college-merici.qc.ca  # Collège Mérici
+https://college-nordique.com  # Collège Nordique
+https://stanislas.qc.ca  # Collège Stanislas
+https://columbiacollege.ca  # Columbia College
+https://conestogac.on.ca  # Conestoga College
+https://confederationc.on.ca  # Confederation College
+https://grebel.ca  # Conrad Grebel University College
+https://coquitlamcollege.com  # Coquitlam College
+https://ccccollege.com  # Create Career College
+https://cumberlandcollege.sk.ca  # Cumberland College
+https://claurendeau.qc.ca  # Cégep André-Laurendeau
+https://cegepba.qc.ca  # Cégep Beauce-Appalaches
+https://cegep-baie-comeau.qc.ca  # Cégep de Baie-Comeau
+https://cegep-chicoutimi.qc.ca  # Cégep de Chicoutimi
+https://cegepgranby.qc.ca  # Cégep de Granby Haute-Yamaska
+https://cegepjonquiere.ca  # Cégep de Jonquière
+https://cegepat.qc.ca  # Cégep de l'Abitibi-Témiscamingue
+https://cegepoutaouais.qc.ca  # Cégep de l'Outaouais
+https://cegepgim.ca  # Cégep de la Gaspésie et des Îles
+https://cegeplapocatiere.qc.ca  # Cégep de La Pocatière
+https://clevislauzon.qc.ca  # Cégep de Lévis
+https://cegep-matane.qc.ca  # Cégep de Matane
+https://cegep-rimouski.qc.ca  # Cégep de Rimouski
+https://cegeprdl.ca  # Cégep de Rivière-du-Loup
+https://cegepstfe.ca  # Cégep de Saint-Félicien
+https://cegepsth.qc.ca  # Cégep de Saint-Hyacinthe
+https://cstj.qc.ca  # Cégep de Saint-Jérôme
+https://cegep-st-laurent.qc.ca  # Cégep de Saint-Laurent
+https://cegep-ste-foy.qc.ca  # Cégep de Sainte-Foy
+https://cegep-sept-iles.qc.ca  # Cégep de Sept-Îles
+https://cegepsherbrooke.qc.ca  # Cégep de Sherbrooke
+https://cegepst.qc.ca  # Cégep de Sorel-Tracy
+https://cegepthetford.ca  # Cégep de Thetford
+https://cegeptr.qc.ca  # Cégep de Trois-Rivières
+https://cgpvicto.qc.ca  # Cégep de Victoriaville
+https://cvm.qc.ca  # Cégep du Vieux Montréal
+https://cegepgarneau.ca  # Cégep Garneau
+https://climoilou.qc.ca  # Cégep Limoilou
+https://collegemv.qc.ca  # Cégep Marie-Victorin
+https://collanaud.qc.ca  # Cégep régional de Lanaudière
+https://cstjean.qc.ca  # Cégep Saint-Jean-sur-Richelieu
+https://dawsoncollege.qc.ca  # Dawson College
+https://dominicanu.ca  # Dominican University College
+https://dominionherbalcollege.com  # Dominion Herbal College
+https://douglascollege.ca  # Douglas College
+https://durhamcollege.ca  # Durham College
+https://educacentre.com  # Educacentre College
+https://emmanuelbiblecollege.ca  # Emmanuel Bible College
+https://emmanuel.utoronto.ca  # Emmanuel College
+https://estoncollege.ca  # Eston College
+https://etoncollege.ca  # Eton College
+https://explosnature.ca  # Explos-Nature
+https://fbccanada.org  # FaithWay Baptist College of Canada
+https://fanshawec.ca  # Fanshawe College
+https://fnti.net  # First Nations Technical Institute
+https://flemingc.on.ca  # Fleming College
+https://foxcollege.ca  # Fox College of Business
+https://georgebrown.ca  # George Brown Polytechnic
+https://georgianc.on.ca  # Georgian College
+https://georgiancollege.ca  # Georgian College
+https://glendon.yorku.ca  # Glendon College
+https://gprc.ab.ca  # Grande Prairie Regional College
+https://glbc.ca  # Great Lakes Bible College
+https://greatplainscollege.ca  # Great Plains College
+https://heritage-theo.edu  # Heritage Baptist College and Heritage Theological Seminary
+https://cegep-heritage.qc.ca  # Heritage College
+https://hollandcollege.com  # Holland College
+https://humber.ca  # Humber Polytechnic
+https://huronatwestern.ca  # Huron University College
+https://innovationmaritime.ca  # IMAR - Innovation Maritime
+https://kollel.com  # Institute for Advanced Judaic Studies
+https://icscanada.edu  # Institute for Christian Studies
+https://web4.uwindsor.ca  # Iona College
+https://johnabbott.qc.ca  # John Abbott College
+https://keyano.ca  # Keyano College
+https://knox.utoronto.ca  # Knox College
+https://collegelacite.ca  # La Cité collégiale
+https://lakelandcollege.ca  # Lakeland College
+https://lambtoncollege.ca  # Lambton College
+https://langara.ca  # Langara College
+https://collegelasalle.com  # LaSalle College
+https://lasallecollegevancouver.com  # LaSalle College Vancouver
+https://lethbridgecollege.ca  # Lethbridge Polytechnic
+https://loyalistcollege.com  # Loyalist College
+https://makamicollege.com  # MaKami College
+https://marianopolis.edu  # Marianopolis College
+https://mccpei.com  # Maritime Christian College
+https://mcft.ca  # Maritime College of Forest Technology
+https://mcs.edu  # Master's College and Seminary
+https://mckenziecollege.com  # McKenzie College
+https://mhc.ab.ca  # Medicine Hat College
+https://mscollege.ca  # Menno Simons College
+https://mentorcollege.edu  # Mentor College
+https://tcu.gov.on.ca  # Ministry of Colleges and Universities
+https://mohawkcollege.ca  # Mohawk College
+https://mfc.nb.ca  # Moncton Flight College
+https://inrs.ca  # National Institute of Scientific Research
+https://ent-nts.ca  # National Theatre School of Canada
+https://nbccd.ca  # New Brunswick College of Craft and Design
+https://nbcc.ca  # New Brunswick Community College
+https://ccnb.ca  # New Brunswick Community College
+https://niagaracollege.ca  # Niagara College
+https://nctwinery.ca  # Niagara College Teaching Winery
+https://nipawin.org  # Nipawin Bible College
+https://norquest.ca  # NorQuest College
+https://nic.bc.ca  # North Island College
+https://northwestcollege.ca  # North West Regional College
+https://nait.ca  # Northern Alberta Institute of Technology
+https://northernc.on.ca  # Northern College
+https://northerncollege.ca  # Northern College
+https://northernlakescollege.ca  # Northern Lakes College
+https://nlc.bc.ca  # Northern Lights College
+https://trainnorth.ca  # Northlands College
+https://nscc.ca  # Nova Scotia Community College
+https://arcticcollege.ca  # Nunavut Arctic College
+https://okanagan.bc.ca  # Okanagan College
+https://ouc.bc.ca  # Okanagan University College
+https://oldscollege.ca  # Olds College
+https://oac.uoguelph.ca  # Ontario Agricultural College
+https://ocr.edu  # Ontario College of Reflexology
+https://oise.utoronto.ca  # Ontario Institute for Studies in Education
+https://oiart.ca  # Ontario Institute of Audio Recording Technology
+https://opconline.ca  # Ontario Police College
+https://uoguelph.ca  # Ontario Veterinary College
+https://oultoncollege.com  # Oulton College
+https://parklandcollege.sk.ca  # Parkland College
+https://portagecollege.ca  # Portage College
+https://providenceuc.ca  # Providence University College and Theological Seminary
+https://rccit.ca  # RCC Institute of Technology
+https://redcrowcollege.com  # Red Crow Community College
+https://rdc.ab.ca  # Red Deer Polytechnic
+https://rrc.ca  # Red River College Polytechnic
+https://reevescollege.ca  # Reeves College
+https://regiscollege.ca  # Regis College
+https://uwaterloo.ca  # Renison University College
+https://robertsoncollege.com  # Robertson College
+https://rmc-cmr.ca  # Royal Military College of Canada
+https://cmrsj-rmcsj.forces.gc.ca  # Royal Military College Saint-Jean
+https://rmc.ca  # Royal Roads Military College
+https://saskpolytech.ca  # Saskatchewan Polytechnic
+https://saultcollege.ca  # Sault College
+https://selkirk.ca  # Selkirk College
+https://senecacollege.ca  # Seneca Polytechnic
+https://serex.qc.ca  # SEREX - Corporation du service de recherche et d'expertise en transformation des produits forestiers de l'Est-du-Québec
+https://sheridancollege.ca  # Sheridan College
+https://southeastcollege.org  # Southeast College
+https://sait.ca  # Southern Alberta Institute of Technology
+https://sprottshaw.com  # Sprott Shaw College
+https://stpeterscollege.ca  # St Peter's College
+https://stclaircollege.ca  # St. Clair College
+https://umanitoba.ca  # St. John's College, Manitoba
+https://stlawrencecollege.ca  # St. Lawrence College
+https://stmarkscollege.ca  # St. Mark's College, Vancouver
+https://mohylainstitute.ca  # St. Petro Mohyla Institute
+https://sbcollege.ca  # Steinbach Bible College
+https://stong.yorku.ca  # Stong College (York University)
+https://seminaire-sherbrooke.qc.ca  # Séminaire de Sherbrooke
+https://talpiot.ca  # Talpiot College
+https://michener.ca  # The Michener Institute
+https://tbs.edu  # Toronto Baptist Seminary and Bible College
+https://trebas.com  # Trebas Institute
+https://trinity.utoronto.ca  # Trinity College
+https://ucn.ca  # University College of the North
+https://ukings.ca  # University of King's College
+https://stmikes.utoronto.ca  # University of St. Michael's College
+https://career.college  # Vancouver Career College
+https://vcc.ca  # Vancouver Community College
+https://vaniercollege.qc.ca  # Vanier College
+https://winters.ampd.yorku.ca  # Winters College (York University)
+https://wycliffecollege.ca  # Wycliffe College
+https://yellowquill.org  # Yellowquill College
+https://emvi.qc.ca  # École de musique Vincent-d'Indy
+https://ecolenationaledecirque.ca  # École nationale de cirque

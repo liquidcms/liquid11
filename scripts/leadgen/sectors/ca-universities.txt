@@ -1,0 +1,139 @@
+# Canadian universitys with an official website (Wikidata + Wikipedia lists, 2026-12-13)
+https://acadiau.ca  # Acadia University
+https://acsenda.com  # Acsenda School of Management - Vancouver
+https://acad.ca  # Alberta University of the Arts
+https://algomau.ca  # Algoma University
+https://ambrose.edu  # Ambrose University
+https://assumptionu.ca  # Assumption University
+https://athabascau.ca  # Athabasca University
+https://ubishops.ca  # Bishop's University
+https://bluequills.ca  # Blue Quills University
+https://brandonu.ca  # Brandon University
+https://brocku.ca  # Brock University
+https://cauc.ca  # Burman University
+https://cmu.ca  # Canadian Mennonite University
+https://payroll.ca  # Canadian Payroll Association
+https://csi.ca  # Canadian Securities Institute
+https://cvu-uvc.ca  # Canadian Virtual University
+https://cbu.ca  # Cape Breton University
+https://capernwray.ca  # Capernwray Harbour Bible School
+https://capilanou.ca  # Capilano University
+https://carleton.ca  # Carleton University's School of Public Policy and Administration
+https://chrp.ca  # CHRP
+https://concordia.ca  # Concordia University
+https://concordia.ab.ca  # Concordia University of Edmonton
+https://crandallu.ca  # Crandall University
+https://dal.ca  # Dalhousie University
+https://ecuad.ca  # Emily Carr University of Art and Design
+https://fas.umontreal.ca  # Faculty of Arts and Science of Université de Montréal
+https://https  # Faculty of Political Science and Law of the Université du Québec à Montréal
+https://medent.umontreal.ca  # Faculté de médecine dentaire de l'Université de Montréal
+https://fnuniv.ca  # First Nations University of Canada
+https://gnctr.ca  # Great Northern Concrete Toboggan Race
+https://giftsfilms.com  # Gulf Islands Film and Television School
+https://heqco.ca  # Higher Education Quality Council of Ontario
+https://huntingtonu.ca  # Huntington University
+https://etem.ca  # Institut Biblique VIE
+https://all-nations.ca  # Institute of Indigenous Government
+https://akwesasne.ca  # Iohahi:io Akwesasne Education & Training Institute
+https://jibc.ca  # Justice Institute of British Columbia
+https://ktei.net  # Kenjgewin Teg Educational Institute
+https://kingswood.edu  # Kingswood University
+https://kpu.ca  # Kwantlen Polytechnic University
+https://lakeheadu.ca  # Lakehead University
+https://lansbridge.edu  # Lansbridge University
+https://laurentian.ca  # Laurentian University
+https://ulaval.ca  # Laval University
+https://psqco.qc.ca  # Le Petit Séminaire de Québec, campus de l'Outaouais
+https://liu.arts.ubc.ca  # Liu Institute for Global Issues
+https://macewan.ca  # MacEwan University
+https://mcgill.ca  # McGill University
+https://science.mcmaster.ca  # McMaster Integrated Science
+https://fhs.mcmaster.ca  # McMaster School of Nursing
+https://mcmaster.ca  # McMaster University
+https://medixcollege.ca  # Medix School
+https://mun.ca  # Memorial University of Newfoundland
+https://meritusu.ca  # Meritus University
+https://metalworksinstitute.com  # Metalworks Institute
+https://mta.ca  # Mount Allison University
+https://mtroyal.ca  # Mount Royal University
+https://msvu.ca  # Mount Saint Vincent University
+https://niche-canada.org  # Network in Canadian History and Environment
+https://nvit.ca  # Nicola Valley Institute of Technology
+https://nipissingu.ca  # Nipissing University
+https://toronto.northeastern.edu  # Northeastern University Toronto
+https://nscad.ns.ca  # NSCAD University
+https://ocadu.ca  # OCAD University
+https://uoit.ca  # Ontario Tech University
+https://ouac.on.ca  # Ontario Universities' Application Centre
+https://seatofwisdom.org  # Our Lady Seat of Wisdom Academy
+https://pearsoncentre.org  # Pearson Peacekeeping Centre
+https://continuing.torontomu.ca  # Programs for 50+TMU
+https://queensu.ca  # Queen's University
+https://questu.ca  # Quest University
+https://redeemer.ca  # Redeemer University
+https://royalroads.ca  # Royal Roads University
+https://smu.ca  # Saint Mary's University
+https://ustpaul.ca  # Saint Paul University
+https://siit.ca  # Saskatchewan Indian Institute of Technologies
+https://7generations.org  # Seven Generations Education Institute
+https://shingwauku.com  # Shingwauk Kinoomaage Gamig
+https://sfu.ca  # Simon Fraser University
+https://snpolytechnic.com  # Six Nations Polytechnic
+https://stfx.ca  # St. Francis Xavier University
+https://sju.ca  # St. Jerome's University
+https://ssu.ca  # St. Stephen's University
+https://stu.ca  # St. Thomas University
+https://tru.ca  # Thompson Rivers University Faculty of Law
+https://thorneloe.ca  # Thorneloe University
+https://ryerson.ca  # Toronto Metropolitan University
+https://trentu.ca  # Trent University
+https://twu.ca  # Trinity Western University
+https://tyndale.ca  # Tyndale University
+https://univcan.ca  # Universities Canada
+https://ucanwest.ca  # University Canada West
+https://ualberta.ca  # University of Alberta Faculty of Rehabilitation Medicine
+https://ubc.ca  # University of British Columbia
+https://journalism.ubc.ca  # University of British Columbia Graduate School of Journalism
+https://ucalgary.ca  # University of Calgary
+https://ufred.ca  # University of Fredericton
+https://guelphhumber.ca  # University of Guelph-Humber
+https://uleth.ca  # University of Lethbridge
+https://unb.ca  # University of New Brunswick
+https://unfc.ca  # University of Niagara Falls Canada
+https://unbc.ca  # University of Northern British Columbia
+https://uottawa.ca  # University of Ottawa
+https://upei.ca  # University of Prince Edward Island
+https://uregina.ca  # University of Regina
+https://usask.ca  # University of Saskatchewan
+https://usherbrooke.ca  # University of Sherbrooke
+https://usudbury.ca  # University of Sudbury
+https://ufv.ca  # University of the Fraser Valley
+https://utoronto.ca  # University of Toronto
+https://publicpolicy.utoronto.ca  # University of Toronto School of Public Policy and Governance
+https://uvic.ca  # University of Victoria
+https://uwo.ca  # University of Western Ontario
+https://uwinnipeg.ca  # University of Winnipeg
+https://york.ac.uk  # University of York
+https://uhearst.ca  # Université de Hearst
+https://uontario.ca  # Université de l'Ontario français
+https://umoncton.ca  # Université de Moncton
+https://umontreal.ca  # Université de Montréal
+https://ustboniface.ca  # Université de Saint-Boniface
+https://uquebec.ca  # Université du Québec
+https://uqat.ca  # Université du Québec en Abitibi-Témiscamingue
+https://uqo.ca  # Université du Québec en Outaouais
+https://uqac.ca  # Université du Québec à Chicoutimi
+https://uqam.ca  # Université du Québec à Montréal
+https://uqar.ca  # université du Québec à Rimouski - Campus de Lévis
+https://uqtr.ca  # Université du Québec à Trois-Rivières
+https://usainteanne.ca  # Université Sainte-Anne
+https://teluq.ca  # Université TÉLUQ
+https://vanarts.com  # VanArts
+https://viu.ca  # Vancouver Island University
+https://vicu.utoronto.ca  # Victoria University
+https://wlu.ca  # Wilfrid Laurier University
+https://ampd.yorku.ca  # York University (Department of Theatre, Dance and Performance)
+https://yorku.ca  # York University Markham Centre Campus
+https://yorkvilleu.ca  # Yorkville University
+https://yukoncollege.yk.ca  # Yukon University

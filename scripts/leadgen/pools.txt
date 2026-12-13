@@ -1,0 +1,2 @@
+# Prepped pool batches (folders in batches/), highest priority first. The weekly run takes D7 sites from these.
+ca-edu
