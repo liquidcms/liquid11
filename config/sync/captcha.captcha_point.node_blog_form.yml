@@ -1,0 +1,7 @@
+uuid: 376dce12-e447-45e0-85c5-a5a25dc0eb2f
+langcode: en
+status: false
+dependencies: {  }
+formId: node_blog_form
+captchaType: default
+label: node_blog_form

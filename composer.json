@@ -12,6 +12,7 @@
     "require": {
         "composer/installers": "^2.3",
         "drupal/admin_toolbar": "^3.6",
+        "drupal/captcha": "^2.0",
         "drupal/core-composer-scaffold": "^11",
         "drupal/core-project-message": "^11",
         "drupal/core-recommended": "^11.4.14",
@@ -21,8 +22,10 @@
         "drupal/honeypot": "^2.2",
         "drupal/message": "^1.9",
         "drupal/message_notify": "^1.5",
+        "drupal/module_filter": "^6.0",
         "drupal/paragraphs": "^1.23",
         "drupal/pathauto": "^1.15",
+        "drupal/recaptcha": "^3.6",
         "drupal/redirect": "^1.13",
         "drupal/views_bulk_edit": "^3.0",
         "drupal/views_bulk_operations": "^4.4",

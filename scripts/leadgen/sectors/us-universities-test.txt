@@ -1,0 +1,301 @@
+# Random sample of US universities/colleges (Wikidata, 2026-12-13)
+https://columbiasc.edu  # Columbia College
+https://southeastern.edu  # Southeastern Louisiana University
+https://bmc.edu  # Blue Mountain Christian University
+https://harrisburgu.edu  # Harrisburg University of Science and Technology
+https://clarksoncollege.edu  # Clarkson College
+https://pueblocc.edu  # Pueblo Community College
+https://nwtech.edu  # Northwest Technology Center
+https://paulsmiths.edu  # Paul Smith's College
+https://umhelena.edu  # Helena College University of Montana
+https://milescc.edu  # Miles Community College
+https://fielding.edu  # Fielding Graduate University
+https://ccaurora.edu  # Community College of Aurora
+https://potomac.edu  # University of the Potomac
+https://as.edu  # The Apprentice School
+https://monroecc.edu  # Monroe Community College
+https://nmhu.edu  # New Mexico Highlands University
+https://tarleton.edu  # Tarleton State University
+https://abcnash.edu  # American Baptist College
+https://victoriacollege.edu  # Victoria College
+https://nts.edu  # Nazarene Theological Seminary
+https://hiram.edu  # Hiram College
+https://wilkes.edu  # Wilkes University
+https://gavilan.edu  # Gavilan College
+https://suffolk.edu  # Suffolk University
+https://cecil.edu  # Cecil College
+https://lander.edu  # Lander University
+https://assumption.edu  # Assumption University
+https://antioch.edu  # Antioch University Midwest
+https://arcadia.edu  # Arcadia University
+https://umces.edu  # University of Maryland Center for Environmental Science
+https://sdstate.edu  # South Dakota State University
+https://alamancecc.edu  # Alamance Community College
+https://mineralarea.edu  # Mineral Area College
+https://uwla.edu  # University of West Los Angeles
+https://fortlewis.edu  # Fort Lewis College
+https://neit.edu  # New England Institute of Technology
+https://wiregrass.edu  # Wiregrass Georgia Technical College
+https://asburyseminary.edu  # Asbury Theological Seminary
+https://samuelmerritt.edu  # Samuel Merritt University
+https://frontrange.edu  # Front Range Community College
+https://northern.edu  # Northern State University
+https://pugetsound.edu  # University of Puget Sound
+https://siena.edu  # Siena University
+https://georgetown.edu  # Georgetown University
+https://ltu.edu  # Lawrence Technological University
+https://gcccd.edu  # Grossmont–Cuyamaca Community College District
+https://uta.edu  # University of Texas at Arlington
+https://franklincollege.edu  # Franklin College
+https://olhcc.edu  # University of Holy Cross
+https://iups.edu  # International University of Professional Studies
+https://anokaramsey.edu  # Anoka-Ramsey Community College
+https://nccu.edu  # North Carolina Central University
+https://siue.edu  # Southern Illinois University Edwardsville
+https://udel.edu  # University of Delaware
+https://ccsu.edu  # Central Connecticut State University
+https://ecs.edu  # Emmanuel Christian Seminary
+https://txchiro.edu  # Texas Chiropractic College
+https://wilmington.edu  # Wilmington College
+https://jjc.edu  # Joliet Junior College
+https://clevelandstatecc.edu  # Cleveland State Community College
+https://yu.edu  # Yeshiva University
+https://lindenwood.edu  # Lindenwood University
+https://wdt.edu  # Western Dakota Technical Institute
+https://raritanval.edu  # Raritan Valley Community College
+https://richmond.edu  # University of Richmond
+https://usca.edu  # University of South Carolina Aiken
+https://elcamino.edu  # El Camino College
+https://kckcc.edu  # Kansas City Kansas Community College
+https://indianhills.edu  # Indian Hills Community College
+https://stmarytx.edu  # St. Mary's University
+https://ramapo.edu  # Ramapo College
+https://regiscollege.edu  # Regis College
+https://morainepark.edu  # Moraine Park Technical College
+https://strayer.edu  # Strayer University
+https://atlm.edu  # Atlanta Metropolitan State College
+https://piedmontcc.edu  # Piedmont Community College
+https://graduateschool.edu  # Graduate School USA
+https://zaytuna.edu  # Zaytuna College
+https://mtc.edu  # Marion Technical College
+https://nbc.edu  # Nazarene Bible College
+https://upenn.edu  # University of Pennsylvania
+https://dinecollege.edu  # Diné College
+https://meadville.edu  # Meadville Lombard Theological School
+https://shawu.edu  # Shaw University
+https://warnerpacific.edu  # Warner Pacific University
+https://usmcu.edu  # Marine Corps University
+https://wvstateu.edu  # West Virginia State University
+https://mhu.edu  # Mars Hill University
+https://capella.edu  # Capella University
+https://northlandcollege.edu  # Northland Community & Technical College
+https://uona.edu  # University of North America
+https://ridge.edu  # Ridge Career Center
+https://chaffey.edu  # Chaffey College
+https://datc.edu  # Davis Applied Technology College
+https://rutherford.edu  # Rutherford University
+https://moorparkcollege.edu  # Moorpark College
+https://meridiancc.edu  # Meridian Community College
+https://prattcc.edu  # Pratt Community College
+https://wosc.edu  # Western Oklahoma State College
+https://ashland.edu  # Ashland University
+https://palmer.edu  # Palmer College of Chiropractic
+https://barton.edu  # Barton College
+https://kirkwood.edu  # Kirkwood Community College
+https://warren.edu  # Warren County Community College
+https://thomas.edu  # Thomas College
+https://sunydutchess.edu  # Dutchess Community College
+https://sscok.edu  # Seminole State College
+https://morainevalley.edu  # Moraine Valley Community College
+https://uma.edu  # University of Maine at Augusta
+https://depaul.edu  # DePaul University
+https://delta.edu  # Delta College
+https://rcc.edu  # Riverside City College
+https://gardner-webb.edu  # Gardner–Webb University
+https://alcorn.edu  # Alcorn State University
+https://etbu.edu  # East Texas Baptist University
+https://sdcc.edu  # San Diego Christian College
+https://shawnee.edu  # Shawnee State University
+https://genesee.edu  # Genesee Community College
+https://mtec.edu  # Mountainland Technical College
+https://rochester.edu  # University of Rochester
+https://lsuhsc.edu  # LSU Health Sciences Center New Orleans
+https://ssc.edu  # South Suburban College
+https://mariacollege.edu  # Maria College
+https://oldwestbury.edu  # State University of New York at Old Westbury
+https://holyapostles.edu  # Holy Apostles College and Seminary
+https://unity.edu  # Unity Environmental University
+https://shastacollege.edu  # Shasta College
+https://tcatpulaski.edu  # Tennessee Technology Center at Pulaski
+https://wmi.edu  # World Medicine Institute
+https://adrian.edu  # Adrian College
+https://missio.edu  # Biblical Theological Seminary
+https://yale.edu  # Yale University
+https://roanestate.edu  # Roane State Community College
+https://colby.edu  # Colby College
+https://rrc.edu  # Reconstructionist Rabbinical College
+https://slu.edu  # Saint Louis University
+https://fau.edu  # Florida Atlantic University
+https://newmanu.edu  # Newman University
+https://bethelks.edu  # Bethel College
+https://pierpont.edu  # Pierpont Community and Technical College
+https://mcla.edu  # Massachusetts College of Liberal Arts
+https://southeastmn.edu  # Minnesota State College – Southeast Technical
+https://simpson.edu  # Simpson College
+https://etown.edu  # Elizabethtown College
+https://regent.edu  # Regent University
+https://nau.edu  # Northern Arizona University
+https://plymouth.edu  # Plymouth State University
+https://marygrove.edu  # Marygrove College
+https://lunet.edu  # Langston University
+https://abac.edu  # Abraham Baldwin Agricultural College
+https://scsu.edu  # South Carolina State University
+https://sdce.edu  # San Diego Continuing Education
+https://trinity.edu  # Trinity University
+https://tesu.edu  # Thomas Edison State University
+https://lincoln.edu  # Lincoln University
+https://okbu.edu  # Oklahoma Baptist University
+https://sw.edu  # Southwest Virginia Community College
+https://artcenter.edu  # Art Center College of Design
+https://gbcol.edu  # Grace Christian University
+https://uca.edu  # University of Central Arkansas
+https://dscc.edu  # Dyersburg State Community College
+https://ship.edu  # Shippensburg University of Pennsylvania
+https://stfrancis.edu  # University of St. Francis
+https://dwu.edu  # Dakota Wesleyan University
+https://cazenovia.edu  # Cazenovia College
+https://shoreline.edu  # Shoreline College
+https://harrison.edu  # The Chef's Academy
+https://asutr.edu  # Arkansas State University Three Rivers
+https://usi.edu  # University of Southern Indiana
+https://brookdalecc.edu  # Brookdale Community College
+https://caluniversity.edu  # Crestmont University
+https://amberton.edu  # Amberton University
+https://oakwood.edu  # Oakwood University
+https://allenuniversity.edu  # Allen University
+https://iirp.edu  # International Institute for Restorative Practices
+https://gustavus.edu  # Gustavus Adolphus College
+https://hollins.edu  # Hollins University
+https://charlottechristian.edu  # New Life Theological Seminary
+https://trocaire.edu  # Trocaire College
+https://eccc.edu  # East Central Community College
+https://lsuneworleans.edu  # LSU New Orleans
+https://ivytech.edu  # Ivy Tech Community College, Central Indiana Region
+https://bristolcc.edu  # Bristol Community College
+https://dean.edu  # Dean College
+https://cuyamaca.edu  # Cuyamaca College
+https://sampsoncc.edu  # Sampson Community College
+https://delhi.edu  # State University of New York at Delhi
+https://uncw.edu  # University of North Carolina Wilmington
+https://hssu.edu  # Harris–Stowe State University
+https://umassglobal.edu  # University of Massachusetts Global
+https://webb.edu  # Webb Institute
+https://jdcc.edu  # Jefferson Davis Community College
+https://ocom.edu  # Oregon College of Oriental Medicine
+https://walshcollege.edu  # Walsh College of Accountancy and Business
+https://laurus.edu  # Laurus Technical Institute
+https://purchase.edu  # State University of New York at Purchase
+https://pcci.edu  # Pensacola Christian College
+https://citruscollege.edu  # Citrus College
+https://appstate.edu  # Appalachian State University
+https://kysu.edu  # Kentucky State University
+https://mkecc.edu  # Milwaukee Career College
+https://lsua.edu  # Louisiana State University of Alexandria
+https://necb.edu  # New England College of Business and Finance
+https://ega.edu  # East Georgia State College
+https://hbc1.edu  # Huntsville Bible College
+https://champlain.edu  # Champlain College
+https://hancockcollege.edu  # Allan Hancock College
+https://wmpenn.edu  # William Penn University
+https://risd.edu  # Rhode Island School of Design
+https://fhtc.edu  # Flint Hills Technical College
+https://tamiu.edu  # Texas A&M International University
+https://nl.edu  # National Louis University
+https://angelina.edu  # Angelina College
+https://fvtc.edu  # Fox Valley Technical College
+https://american.edu  # American University
+https://mountunion.edu  # University of Mount Union
+https://crowncollege.edu  # Crown College
+https://auburn.edu  # Auburn University
+https://wgu.edu  # Western Governors University
+https://cvtc.edu  # Chippewa Valley Technical College
+https://nu.edu  # National University
+https://washburntech.edu  # Washburn Institute of Technology
+https://rhodes.edu  # Rhodes College
+https://utep.edu  # University of Texas at El Paso
+https://newriver.edu  # New River Community and Technical College
+https://sfai.edu  # San Francisco Art Institute
+https://fresno.edu  # Fresno Pacific University
+https://uab.edu  # University of Alabama at Birmingham
+https://vettechinstitute.edu  # Vet Tech Institute at Bradford School
+https://rose-hulman.edu  # Rose–Hulman Institute of Technology
+https://nyit.edu  # New York Institute of Technology
+https://ftccollege.edu  # Florida Technical College
+https://saintmarys.edu  # Saint Mary's College
+https://umassmed.edu  # University of Massachusetts Medical School
+https://morgancc.edu  # Morgan Community College
+https://usmma.edu  # United States Merchant Marine Academy
+https://spertus.edu  # Spertus Institute for Jewish Learning and Leadership
+https://latech.edu  # Louisiana Tech University
+https://unk.edu  # University of Nebraska at Kearney
+https://uaccb.edu  # University of Arkansas Community College at Batesville
+https://newpaltz.edu  # State University of New York at New Paltz
+https://binghamton.edu  # Binghamton University
+https://wvc.edu  # Wenatchee Valley College
+https://jsou.edu  # Joint Special Operations University
+https://coastalcarolina.edu  # Coastal Carolina Community College
+https://fivebranches.edu  # Five Branches University
+https://bcs.edu  # Byzantine Catholic Seminary of Ss. Cyril and Methodius
+https://kenyon.edu  # Kenyon College
+https://brookhavencollege.edu  # Brookhaven College
+https://butler.edu  # Butler University
+https://ku.edu  # University of Kansas
+https://johnstoncc.edu  # Johnston Community College
+https://cunisanjuan.edu  # San Juan Community College
+https://snead.edu  # Snead State Community College
+https://hamilton.edu  # Hamilton College
+https://collegeamerica.edu  # CollegeAmerica
+https://ajrca.edu  # Academy for Jewish Religion
+https://sksm.edu  # Starr King School for the Ministry
+https://aurora.edu  # Aurora University
+https://suagm.edu  # Metropolitan University
+https://framingham.edu  # Framingham State University
+https://southern.edu  # Southern Adventist University
+https://onu.edu  # Ohio Northern University
+https://dewv.edu  # Davis & Elkins College
+https://wartburgseminary.edu  # Wartburg Theological Seminary
+https://trine.edu  # Trine University
+https://ringling.edu  # Ringling College of Art and Design
+https://aum.edu  # Auburn University at Montgomery
+https://midway.edu  # Midway University
+https://etsu.edu  # East Tennessee State University
+https://lvc.edu  # Lebanon Valley College
+https://ccri.edu  # Community College of Rhode Island
+https://faulkner.edu  # Faulkner University
+https://southwestern.edu  # Southwestern University
+https://usma.edu  # Department of Physical Education
+https://nmjc.edu  # New Mexico Junior College
+https://sulc.edu  # Southern University Law Center
+https://emu.edu  # Eastern Mennonite University
+https://providence.edu  # Providence College
+https://centralgatech.edu  # Central Georgia Technical College
+https://uprag.edu  # University of Puerto Rico at Aguadilla
+https://monroeccc.edu  # Monroe County Community College
+https://jhu.edu  # Johns Hopkins University
+https://redwoods.edu  # College of the Redwoods
+https://randolphcollege.edu  # Randolph College
+https://amc.edu  # Albany Medical College
+https://lclark.edu  # Lewis & Clark College
+https://terra.edu  # Terra State Community College
+https://mst.edu  # Missouri University of Science and Technology
+https://iit.edu  # Illinois Institute of Technology
+https://americansentinel.edu  # American Sentinel University
+https://cuchicago.edu  # Concordia University Chicago
+https://evangel.edu  # Evangel University
+https://lehman.edu  # Lehman College
+https://smith.edu  # Smith College School for Social Work
+https://columbustech.edu  # Columbus Technical College
+https://losmedanos.edu  # Los Medanos College
+https://nicc.edu  # Northeast Iowa Community College
+https://floridacollege.edu  # Florida College
+https://hiu.edu  # Hope International University
