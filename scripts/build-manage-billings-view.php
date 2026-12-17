@@ -80,7 +80,7 @@ $add('field', 'timesheet', 'timesheet_bulk_form', [
     'timesheet_unmark_client_invoiced',
   ],
 ], 'timesheet_bulk_form');
-$add('field', 'timesheet', 'work_date', ['label' => 'Date', 'type' => 'datetime_default', 'settings' => ['format_type' => 'html_date']], 'work_date');
+$add('field', 'timesheet', 'work_date', ['label' => 'Date', 'type' => 'datetime_custom', 'settings' => ['date_format' => 'D, M d, Y']], 'work_date');
 $add('field', 'node_field_data', 'title', ['label' => 'Client', 'relationship' => 'client', 'settings' => ['link_to_entity' => FALSE]], 'client');
 $add('field', 'timesheet_project', 'title', ['label' => 'Project', 'relationship' => 'project', 'settings' => ['link_to_entity' => TRUE]], 'project');
 $add('field', 'timesheet', 'hours', ['label' => 'Hours', 'type' => 'number_decimal', 'settings' => ['scale' => 2, 'thousand_separator' => '']], 'hours');

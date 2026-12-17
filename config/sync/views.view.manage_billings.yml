@@ -56,9 +56,10 @@ display:
           entity_field: work_date
           plugin_id: field
           label: Date
-          type: datetime_default
+          type: datetime_custom
           settings:
-            format_type: html_date
+            timezone_override: ''
+            date_format: 'D, M d, Y'
         client:
           id: client
           table: node_field_data
