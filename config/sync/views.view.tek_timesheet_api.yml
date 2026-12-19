@@ -150,6 +150,12 @@ display:
     display_plugin: rest_export
     position: 1
     display_options:
+      pager:
+        type: none
+        options:
+          offset: 0
+      defaults:
+        pager: false
       style:
         type: serializer
         options:

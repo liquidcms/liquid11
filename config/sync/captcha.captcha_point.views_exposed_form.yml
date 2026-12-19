@@ -1,0 +1,7 @@
+uuid: d3acc5c3-9a1c-4e36-aef7-81e47ab3b91e
+langcode: en
+status: false
+dependencies: {  }
+formId: views_exposed_form
+captchaType: default
+label: 'Views exposed filters (no CAPTCHA - incl. TEK timesheet API)'

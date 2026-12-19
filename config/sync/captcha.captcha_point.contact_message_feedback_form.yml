@@ -1,0 +1,7 @@
+uuid: 4c3b755e-930f-43e9-b021-7dbf66cd758a
+langcode: en
+status: true
+dependencies: {  }
+formId: contact_message_feedback_form
+captchaType: default
+label: contact_message_feedback_form
