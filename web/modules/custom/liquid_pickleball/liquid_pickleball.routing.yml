@@ -1,0 +1,14 @@
+liquid_pickleball.my_bookings:
+  path: '/pickleball'
+  defaults:
+    _controller: '\Drupal\liquid_pickleball\Controller\MyBookingsController::page'
+    _title: 'My court bookings'
+  requirements:
+    _permission: 'view own court bookings'
+liquid_pickleball.settings:
+  path: '/admin/config/system/pickleball'
+  defaults:
+    _form: '\Drupal\liquid_pickleball\Form\SettingsForm'
+    _title: 'Pickleball booking settings'
+  requirements:
+    _permission: 'administer court bookings'

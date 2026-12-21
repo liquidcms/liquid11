@@ -1,0 +1,20 @@
+administer court bookings:
+  title: 'Administer court bookings'
+  description: 'Full access to all court bookings and the booking settings, ignoring the booking window.'
+  restrict access: true
+create court bookings:
+  title: 'Create court bookings'
+view own court bookings:
+  title: 'View own court bookings'
+view any court bookings:
+  title: 'View any court bookings'
+edit own court bookings:
+  title: 'Edit own court bookings'
+  description: 'Only until the booking window for that day opens.'
+edit any court bookings:
+  title: 'Edit any court bookings'
+delete own court bookings:
+  title: 'Delete own court bookings'
+  description: 'Only until the booking window for that day opens.'
+delete any court bookings:
+  title: 'Delete any court bookings'

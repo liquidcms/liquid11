@@ -9,4 +9,5 @@ label: 'Timesheet bot'
 weight: 5
 is_admin: false
 permissions:
+  - 'mark tek timesheets invoiced'
   - 'view any timesheets'

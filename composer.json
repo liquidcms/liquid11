@@ -20,6 +20,7 @@
         "drupal/extlink": "^3.0",
         "drupal/field_group": "^4.0",
         "drupal/honeypot": "^2.2",
+        "drupal/masquerade": "^2.2",
         "drupal/message": "^1.9",
         "drupal/message_notify": "^1.5",
         "drupal/module_filter": "^6.0",

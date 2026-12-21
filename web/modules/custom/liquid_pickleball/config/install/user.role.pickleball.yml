@@ -1,0 +1,19 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - liquid_pickleball
+  # Enforced, so uninstalling the module deletes the role instead of just
+  # stripping its permissions (which left it behind and blocked reinstall).
+  enforced:
+    module:
+      - liquid_pickleball
+id: pickleball
+label: Pickleball
+weight: 6
+is_admin: false
+permissions:
+  - 'create court bookings'
+  - 'delete own court bookings'
+  - 'edit own court bookings'
+  - 'view own court bookings'

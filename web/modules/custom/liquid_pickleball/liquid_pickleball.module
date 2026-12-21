@@ -1,0 +1,103 @@
+<?php
+
+/**
+ * @file
+ * Court booking requests for the RA Centre auto-booker.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Access\AccessResultInterface;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\FieldableEntityInterface;
+use Drupal\Core\Field\FieldStorageDefinitionInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Session\AccountInterface;
+
+/**
+ * Allowed values for court_booking.start_time: 'HH:MM' => '10:00 AM – 12:00 PM'.
+ */
+function liquid_pickleball_start_time_options(FieldStorageDefinitionInterface $definition, ?FieldableEntityInterface $entity = NULL, ?bool &$cacheable = TRUE): array {
+  $options = [];
+  $hours = $entity && $entity->hasField('hours') ? (int) ($entity->get('hours')->value ?: 2) : 2;
+  foreach (\Drupal::config('liquid_pickleball.settings')->get('start_times') ?? [] as $time) {
+    $options[$time] = liquid_pickleball_format_time_range($time, $hours);
+  }
+  // Keep an existing value selectable if the settings no longer offer it.
+  if ($entity && $entity->hasField('start_time') && ($current = $entity->get('start_time')->value) && !isset($options[$current])) {
+    $options[$current] = liquid_pickleball_format_time_range($current, $hours);
+  }
+  return $options;
+}
+
+/**
+ * Formats 'HH:MM' plus a length as "10:00 AM – 12:00 PM".
+ */
+function liquid_pickleball_format_time_range(string $start, int $hours): string {
+  if (!preg_match('/^\d{1,2}:\d{2}$/', $start)) {
+    return $start;
+  }
+  $from = new \DateTimeImmutable("2000-01-01 $start");
+  $to = $from->modify("+$hours hours");
+  return $from->format('g:i A') . ' – ' . $to->format('g:i A');
+}
+
+/**
+ * Whether an account has no role but Pickleball (besides authenticated).
+ */
+function liquid_pickleball_is_member_only(AccountInterface $account): bool {
+  return $account->isAuthenticated()
+    && array_values(array_diff($account->getRoles(), [AccountInterface::AUTHENTICATED_ROLE])) === ['pickleball'];
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_access() for user.
+ *
+ * Pickleball-only members can't see or edit their own profile. Core always
+ * allows both, so this has to be a forbid. The one exception is the
+ * set-a-new-password step of a password reset, which uses the edit form.
+ */
+function liquid_pickleball_user_access(EntityInterface $entity, string $operation, AccountInterface $account): AccessResultInterface {
+  if (!in_array($operation, ['view', 'update'], TRUE)
+    || (int) $entity->id() !== (int) $account->id()
+    || !liquid_pickleball_is_member_only($account)) {
+    return AccessResult::neutral()->cachePerUser();
+  }
+  if ($operation === 'update' && \Drupal::request()->query->has('pass-reset-token')) {
+    return AccessResult::neutral()->setCacheMaxAge(0);
+  }
+  return AccessResult::forbidden('Pickleball members have no profile page.')->cachePerUser();
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter() for user_login_form.
+ */
+function liquid_pickleball_form_user_login_form_alter(array &$form, FormStateInterface $form_state): void {
+  $form['#submit'][] = 'liquid_pickleball_user_login_submit';
+}
+
+/**
+ * Sends anyone with the Pickleball role to their bookings after login.
+ */
+function liquid_pickleball_user_login_submit(array &$form, FormStateInterface $form_state): void {
+  if (!\Drupal::request()->query->has('destination') && in_array('pickleball', \Drupal::currentUser()->getRoles(), TRUE)) {
+    $form_state->setRedirect('liquid_pickleball.my_bookings');
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for menu.
+ *
+ * Drops "My account" from the account menu for Pickleball-only members,
+ * since that page is closed to them.
+ */
+function liquid_pickleball_preprocess_menu(array &$variables): void {
+  if (($variables['menu_name'] ?? '') !== 'account') {
+    return;
+  }
+  $variables['#cache']['contexts'][] = 'user.roles';
+  if (liquid_pickleball_is_member_only(\Drupal::currentUser())) {
+    unset($variables['items']['user.page']);
+  }
+}

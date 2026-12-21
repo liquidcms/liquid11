@@ -1,0 +1,22 @@
+liquid_pickleball.settings:
+  type: config_object
+  label: 'Pickleball booking settings'
+  mapping:
+    open_days_before:
+      type: integer
+      label: 'Days before the booking date that booking opens'
+    open_time:
+      type: string
+      label: 'Time of day booking opens (HH:MM, Ottawa time)'
+    max_days_ahead:
+      type: integer
+      label: 'How many days ahead members can pre-book'
+    lock_minutes:
+      type: integer
+      label: 'Minutes before a booker run that requests lock'
+    start_times:
+      type: sequence
+      label: 'Start times offered'
+      sequence:
+        type: string
+        label: 'Start time (HH:MM)'

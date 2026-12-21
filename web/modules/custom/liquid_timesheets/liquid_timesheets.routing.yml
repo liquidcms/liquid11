@@ -32,3 +32,13 @@ liquid_timesheets.settings:
     _title: 'Timesheet settings'
   requirements:
     _permission: 'administer timesheets'
+liquid_timesheets.tek_mark:
+  path: '/api/timesheet/tek/mark'
+  defaults:
+    _controller: '\Drupal\liquid_timesheets\Controller\TekMarkController::mark'
+  methods: [POST]
+  requirements:
+    _permission: 'mark tek timesheets invoiced'
+  options:
+    _auth: ['basic_auth']
+    no_cache: TRUE

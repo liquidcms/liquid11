@@ -1,0 +1,16 @@
+liquid_pickleball.my_bookings:
+  title: 'Court bookings'
+  route_name: liquid_pickleball.my_bookings
+  menu_name: account
+  weight: -5
+entity.court_booking.collection:
+  title: 'Court bookings'
+  description: 'All pickleball court booking requests.'
+  route_name: entity.court_booking.collection
+  parent: system.admin_content
+  weight: 30
+liquid_pickleball.settings:
+  title: 'Pickleball booking'
+  description: 'Booking window and court start times.'
+  route_name: liquid_pickleball.settings
+  parent: system.admin_config_system

@@ -1,0 +1,22 @@
+.pickleball-bookings {
+  width: auto;
+  margin-bottom: 1.5rem;
+  border-collapse: collapse;
+}
+.pickleball-bookings th,
+.pickleball-bookings td {
+  padding: 0.5rem 2rem 0.5rem 0;
+  white-space: nowrap;
+  vertical-align: middle;
+  text-align: left;
+}
+.pickleball-bookings th:last-child,
+.pickleball-bookings td:last-child {
+  padding-right: 0;
+}
+.pickleball-bookings tbody tr {
+  border-top: 1px solid #ddd;
+}
+.pickleball-bookings-heading {
+  margin: 1.5rem 0 0.5rem;
+}

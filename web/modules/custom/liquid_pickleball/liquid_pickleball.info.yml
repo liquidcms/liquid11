@@ -1,0 +1,10 @@
+name: 'Liquid Pickleball'
+type: module
+description: 'Court booking requests for the RA Centre auto-booker.'
+package: Custom
+core_version_requirement: ^11
+configure: liquid_pickleball.settings
+dependencies:
+  - drupal:datetime
+  - drupal:options
+  - drupal:user

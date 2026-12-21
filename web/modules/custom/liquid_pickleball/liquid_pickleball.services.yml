@@ -1,0 +1,5 @@
+services:
+  liquid_pickleball.window:
+    class: Drupal\liquid_pickleball\BookingWindow
+    arguments: ['@config.factory', '@datetime.time']
+  Drupal\liquid_pickleball\BookingWindow: '@liquid_pickleball.window'

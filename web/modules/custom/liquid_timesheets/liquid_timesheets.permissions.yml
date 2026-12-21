@@ -16,3 +16,7 @@ delete own timesheets:
   title: 'Delete own timesheets'
 delete any timesheets:
   title: 'Delete any timesheets'
+mark tek timesheets invoiced:
+  title: 'Mark TEK timesheets imported + client invoiced'
+  description: 'For the timesheet automation (timesheet_bot): POST /api/timesheet/tek/mark. Only touches TEK Systems entries in a date range.'
+  restrict access: true

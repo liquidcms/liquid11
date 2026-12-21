@@ -1,0 +1,5 @@
+entity.court_booking.add_form:
+  route_name: entity.court_booking.add_form
+  title: 'Add court booking'
+  appears_on:
+    - entity.court_booking.collection

@@ -17,3 +17,7 @@
 
 /* Admin tabs (View / Edit / Delete / Revisions). */
 .evolve-local-tasks { margin: 0 0 20px; padding-left: 0; }
+
+/* Account menu (Court bookings / My account / Log out) beside the social icons. */
+.region-socials .block { width: auto; float: right; }
+#block-evolve-account-menu ul:not(.contextual-links) li a { width: auto; padding: 0 14px; font-size: 13px; white-space: nowrap; }
